@@ -3,485 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام الوحوش - SUGARY HERO</title>
+    <title>SUGARY GAME - نظام الوحوش</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .monster-selector { padding-bottom: 10px; }
-        .monster-intro {
-            color: rgba(255,255,255,0.92);
-            margin-bottom: 20px;
-            font-size: 14px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-        .monsters-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-        .monster-select-card {
-            background: white;
-            border-radius: 20px;
-            padding: 18px 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.25s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border: 2px solid transparent;
-        }
-        .monster-select-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-        }
-        .monster-select-card:nth-child(1):hover { border-color: #e17055; }
-        .monster-select-card:nth-child(2):hover { border-color: #0984e3; }
-        .monster-select-card:nth-child(3):hover { border-color: #6c5ce7; }
-        .monster-select-card:nth-child(4):hover { border-color: #00b894; }
-        .ms-emoji { font-size: 52px; display: block; margin-bottom: 10px; }
-        .monster-select-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-        .monster-select-card p { font-size: 11px; color: var(--text-light); margin-bottom: 10px; }
-        .ms-badge {
-            display: inline-block;
-            padding: 3px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-        .ms-badge.danger  { background: #ffebee; color: #c62828; }
-        .ms-badge.warning { background: #fff8e1; color: #e65100; }
-        .ms-badge.info    { background: #e3f2fd; color: #0277bd; }
-        .ms-badge.success { background: #e8f5e9; color: #2e7d32; }
-
-        /* Battle Arena */
-        .battle-arena {
-            background: linear-gradient(135deg, #2d3436, #1a1a2e);
-            border-radius: 24px;
-            padding: 25px;
-            text-align: center;
-            color: white;
-            margin-bottom: 16px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .battle-arena::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle, rgba(255,0,0,0.12) 0%, transparent 70%);
-            animation: pulseGlow 2s infinite;
-        }
-        @keyframes pulseGlow { 0%,100%{opacity:.5} 50%{opacity:1} }
-
-        .monster-hp-bar { margin-bottom: 18px; position: relative; z-index: 1; }
-        .monster-hp-label { font-size: 12px; margin-bottom: 6px; opacity: 0.8; }
-        .hp-track { background: rgba(255,255,255,0.15); height: 14px; border-radius: 7px; overflow: hidden; }
-        .hp-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #e17055, #d63031);
-            border-radius: 7px;
-            transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
-        }
-
-        .monster-emoji-big {
-            font-size: 90px;
-            display: block;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
-        }
-        .monster-title-big {
-            font-size: 22px;
-            font-weight: 900;
-            color: #ff7675;
-            margin-bottom: 8px;
-            position: relative;
-            z-index: 1;
-        }
-        .monster-msg-text {
-            font-size: 14px;
-            opacity: 0.88;
-            position: relative;
-            z-index: 1;
-            line-height: 1.5;
-        }
-
-        .battle-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-        .battle-action-item {
-            background: white;
-            border-radius: 16px;
-            padding: 13px 18px;
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 2px solid transparent;
-        }
-        .battle-action-item:hover:not(.done) {
-            border-color: var(--primary);
-            transform: translateX(-3px);
-        }
-        .battle-action-item.done {
-            background: #f0fff4;
-            border-color: var(--accent);
-            opacity: 0.85;
-            cursor: default;
-        }
-        .ba-icon { font-size: 26px; }
-        .ba-text { flex: 1; font-size: 14px; font-weight: 600; }
-        .ba-check { font-size: 22px; min-width: 28px; text-align: center; }
-
-        .battle-progress {
-            text-align: center;
-            color: white;
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 14px;
-            opacity: 0.9;
-            background: rgba(255,255,255,0.1);
-            padding: 8px;
-            border-radius: 10px;
-        }
-
-        .btn-defeat {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 50px;
+        .pixel-bg { direction: ltr; }
+        .retro-scene { direction: ltr; }
+        .pixel-cloud::before, .pixel-cloud::after { display: none; }
+        .pixel-cloud { background: none; width: 12vmax; height: 8vmax; border-radius: 0; filter: opacity(0.9); }
+        .monster-text h1, .monster-text h2, .monster-text p, .monster-text ul {
             font-family: var(--body);
-            font-size: 18px;
-            font-weight: 900;
-            cursor: pointer;
-            background: linear-gradient(135deg, #00b894, #008a6e);
             color: white;
-            box-shadow: 0 6px 0 #005a4a;
-            transition: all 0.2s;
-            display: none;
+            text-shadow: 2px 2px 0px #3b82f6;
         }
-        .btn-defeat:active { transform: translateY(4px); box-shadow: 0 2px 0 #005a4a; }
-        .btn-defeat.visible { display: block; animation: popIn 0.4s ease-out; }
-
-        .btn-back-small {
-            background: rgba(255,255,255,0.6);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-family: var(--body);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: block;
-            width: 100%;
-            margin-top: 10px;
-            color: var(--text);
-            transition: all 0.2s;
-        }
-        .btn-back-small:hover { background: rgba(255,255,255,0.85); }
-
-        /* Action shake animation */
-        @keyframes monsterHurt {
-            0%,100% { transform: translateX(0); }
-            25% { transform: translateX(-8px) rotate(-3deg); }
-            75% { transform: translateX(8px) rotate(3deg); }
-        }
+        body { overflow-x: hidden; }
     </style>
 </head>
 <body>
     <div class="pixel-bg">
-        <div class="pixel-cloud cloud-1"></div>
-        <div class="pixel-cloud cloud-2"></div>
-        <div class="pixel-cloud cloud-3"></div>
-        <div class="pixel-cloud cloud-4"></div>
+        <div class="pixel-cloud cloud-1" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-2" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-3" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-4" data-sprite="cloud-shape"></div>
     </div>
+    
+    <div class="sky-title-container" style="position: absolute; top: 3%; left: 0; width: 100%; text-align: center; z-index: 5; direction: ltr;">
+        <h1 style="font-family: var(--pixel); font-size: 4vmax; color: white; text-shadow: 4px 4px 0px #1e3a8a, -1px -1px 0px #1e3a8a, 1px -1px 0px #1e3a8a, -1px 1px 0px #1e3a8a; margin: 0; letter-spacing: 3px; text-transform: uppercase;">SUGARY GAME</h1>
+        <h2 style="font-family: var(--body); font-size: 2.5vmax; color: white; font-weight: 900; margin-top: 10px; text-shadow: 2px 2px 0px #1e3a8a;">نظام الوحوش — ارتفاع وانخفاض السكر</h2>
+    </div>
+
+    <!-- Background decorative star -->
+    <div style="position:absolute; top:20%; left:10%; width:8vmax; height:8vmax; display:flex; align-items:center; justify-content:center;">
+        <div data-sprite="star" style="width:100%; height:100%; position:absolute;"></div>
+        <div style="position:absolute; z-index:10; font-family:var(--pixel); font-size:2vmax; color:white; text-shadow: 2px 2px 0 black; margin-top:-0.5vmax;">1</div>
+    </div>
+
+    <!-- Text content on the right side -->
+    <div class="monster-text" style="position: absolute; top: 22%; right: 5%; width: 55%; z-index: 20; text-align: right; line-height: 1.8;">
+        <ul style="list-style:none; padding:0; margin-bottom: 1.5vmax;">
+            <li style="font-size: 1.4vmax; font-weight:bold;">• Monster High: يمثل ارتفاع السكر.</li>
+            <li style="font-size: 1.4vmax; font-weight:bold; color: #e0e7ff;">• Monster Low: يمثل انخفاض السكر.</li>
+        </ul>
+        
+        <p style="font-size: 1.4vmax; font-weight:bold; margin-bottom: 0.5vmax;">.عندما يسجل الطفل قراءة غير طبيعية يظهر الوحش<br>:وللتغلب عليه يجب تنفيذ التعليمات</p>
+        <ul style="list-style:none; padding:0; margin-bottom: 1.5vmax;">
+            <li style="font-size: 1.2vmax;">• شرب ماء</li>
+            <li style="font-size: 1.2vmax;">• أكل وجبة صغيرة</li>
+            <li style="font-size: 1.2vmax;">• الراحة قليلاً</li>
+        </ul>
+
+        <p style="font-size: 1.4vmax; font-weight:bold; text-align:center;">بعد ذلك يضغط الطفل "هزمت الوحش"، فيأخذ نقاطاً<br>.وينتقل لمستوى آمن<br><span style="color:#d4d4d8;">.بهذه الطريقة يقل الخوف من الارتفاع والانخفاض</span></p>
+
+        <!-- Functional Overlay Buttons -->
+        <div style="margin-top: 15px; display:flex; justify-content:center; gap:15px;" dir="rtl">
+            <button onclick="startBattle('high')" class="btn-main" style="padding:10px 15px; font-size:14px; background:var(--danger); box-shadow:0 4px 0 #991b1b; max-width:160px; font-weight:bold; cursor:pointer; color:white; border:none; border-radius:20px;">مواجهة الارتفاع 👹</button>
+            <button onclick="startBattle('low')" class="btn-main" style="padding:10px 15px; font-size:14px; background:var(--info); box-shadow:0 4px 0 #1e40af; max-width:160px; font-weight:bold; cursor:pointer; color:white; border:none; border-radius:20px;">مواجهة الانخفاض 👽</button>
+        </div>
+        <a href="dashboard.html" style="color:white; display:block; margin-top:20px; font-weight:bold; text-decoration:none; text-align:center; font-family:var(--body); padding: 10px; background: rgba(0,0,0,0.5); border-radius: 20px; width: fit-content; margin-left: auto; margin-right: auto;">العودة للوحة القيادة ⏮</a>
+    </div>
+
+    <!-- Bottom retro scene pieces -->
+    <div class="retro-scene" style="position: absolute; bottom: 40px; left: 0; width: 100%; height: 35vh; z-index: 10;">
+        
+        <!-- Left Trees & Bench -->
+        <div style="position: absolute; left: 0; bottom: 0; width: 35%;">
+            <div data-sprite="tree" style="width: 100%; height: 35vh; position:absolute; bottom:0; left:-18%;"></div>
+            <div data-sprite="bench" style="width: 60%; height: 12vh; position:absolute; right: 0; bottom: 1vh; z-index:6;"></div>
+        </div>
+
+        <!-- Center Boy alone matching image 2 -->
+        <div style="position: absolute; left: 45%; bottom: 0; height: 16vh; z-index: 15; width:10%; display:flex; justify-content:center;">
+            <div data-sprite="boy" style="width: 7vmax; height: 12vmax; filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));"></div>
+        </div>
+
+        <!-- Right Trees & Bench -->
+        <div style="position: absolute; right: 0; bottom: 0; width: 35%;">
+            <div data-sprite="bench" style="width: 60%; height: 12vh; position:absolute; left: 0; bottom: 1vh; z-index:6;"></div>
+            <div data-sprite="tree" style="width: 100%; height: 35vh; position:absolute; bottom:0; right:-18%;"></div>
+        </div>
+    </div>
+
+    <!-- The ground -->
     <div class="ground-layer">
         <div class="ground-grass"></div>
         <div class="ground-bricks"></div>
     </div>
-    <div class="game-header">
-        <div class="game-logo-small">SUGARY HERO 🩸</div>
-        <div class="header-stats">
-            <div class="stat-badge">💎 <span id="userGems">0</span></div>
-            <div class="stat-badge">⭐ <span id="userXP">0</span></div>
-        </div>
+
+    <!-- Hidden elements for battle container if user clicks buttons -->
+    <div id="battleZone" class="hidden" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:100; background:rgba(0,0,0,0.85); padding:20px; font-family:var(--body);">
+       <div style="max-width:400px; margin: 10vh auto; background:white; padding:30px; border-radius:20px; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+           <h3 id="currentMonsterName" style="margin-bottom:15px; color:var(--primary); font-size:20px; font-weight:900;">وحش</h3>
+           <p style="color:var(--text); font-weight:bold; margin-bottom:20px;">اتبع التعليمات للتغلب عليه</p>
+           <div id="monsterActions" style="margin:20px 0;"></div>
+           <button class="btn-main" onclick="defeatMonster()" id="defeatBtn" style="display:none; width:100%; background:var(--accent); border:none; padding:15px; border-radius:30px; font-weight:bold; color:white; font-size:16px; margin-top:20px;">لقد هزمت الوحش 🗡️</button>
+           <button class="back-btn" onclick="document.getElementById('battleZone').classList.add('hidden')" style="margin-top:15px; background:#f1f5f9; border:none; padding:10px 20px; border-radius:30px; color:var(--text); font-weight:bold; width:100%; cursor:pointer;">تراجع</button>
+       </div>
     </div>
-    <main class="main-content">
-        <section id="monsterScreen" class="screen active">
 
-            <!-- ===== شاشة اختيار الوحش ===== -->
-            <div id="monsterSelector">
-                <h2 class="page-title">👾 نظام الوحوش</h2>
-                <p class="monster-intro">اختر نوع التحدي الذي تواجهه. كل وحش يمثل حالة صحية مختلفة يجب مواجهتها!</p>
-                <div class="monsters-grid">
-                    <div class="monster-select-card" onclick="startBattle('high')">
-                        <span class="ms-emoji">👹</span>
-                        <h4>وحش الارتفاع</h4>
-                        <p>السكر أعلى من 180</p>
-                        <span class="ms-badge danger">⚠️ خطير!</span>
-                    </div>
-                    <div class="monster-select-card" onclick="startBattle('low')">
-                        <span class="ms-emoji">🥶</span>
-                        <h4>وحش الانخفاض</h4>
-                        <p>السكر أقل من 70</p>
-                        <span class="ms-badge warning">🔻 تنبيه!</span>
-                    </div>
-                    <div class="monster-select-card" onclick="startBattle('stress')">
-                        <span class="ms-emoji">😤</span>
-                        <h4>وحش التوتر</h4>
-                        <p>التوتر يرفع السكر</p>
-                        <span class="ms-badge info">🧠 تحدي!</span>
-                    </div>
-                    <div class="monster-select-card" onclick="startBattle('lazy')">
-                        <span class="ms-emoji">🛋️</span>
-                        <h4>وحش الكسل</h4>
-                        <p>قلة الحركة تضر الجسم</p>
-                        <span class="ms-badge success">⚡ تحرك!</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== ساحة المعركة ===== -->
-            <div id="monsterBattle" class="hidden">
-
-                <!-- الوحش -->
-                <div class="battle-arena">
-                    <div class="monster-hp-bar">
-                        <div class="monster-hp-label">❤️ صحة الوحش</div>
-                        <div class="hp-track">
-                            <div class="hp-fill" id="monsterHP" style="width:100%"></div>
-                        </div>
-                    </div>
-                    <span class="monster-emoji-big" id="monsterEmoji">👾</span>
-                    <div class="monster-title-big" id="monsterName">وحش السكر!</div>
-                    <p class="monster-msg-text" id="monsterMsg">اتبع الخطوات لهزيمته!</p>
-                </div>
-
-                <!-- خطوات الهزيمة -->
-                <div class="battle-actions" id="battleActions"></div>
-
-                <!-- تقدم المعركة -->
-                <div class="battle-progress" id="battleProgressText">أكمل الخطوات لهزيمة الوحش!</div>
-
-                <!-- زر الهزيمة النهائية -->
-                <button class="btn-defeat" id="defeatBtn" onclick="defeatMonsterFinal()">
-                    ⚔️ لقد هزمت الوحش!
-                </button>
-
-                <button class="btn-back-small" onclick="backToSelector()">← اختيار وحش آخر</button>
-            </div>
-
-        </section>
-    </main>
-    <nav class="bottom-nav">
-        <a href="dashboard.html" class="nav-item">
-            <span class="nav-icon">🏠</span><span>الرئيسية</span>
-        </a>
-        <a href="tasks.html" class="nav-item">
-            <span class="nav-icon">🏆</span><span>التحديات</span>
-        </a>
-        <a href="sugar-input.html" class="nav-item">
-            <span class="nav-icon">🩸</span><span>القياس</span>
-        </a>
-        <a href="parent.html" class="nav-item">
-            <span class="nav-icon">👪</span><span>الوالدين</span>
-        </a>
-    </nav>
-    <div class="modal-overlay" id="rewardModal">
-        <div class="modal-content">
-            <div style="font-size:80px;margin-bottom:15px;" class="reward-emoji">🎁</div>
-            <h2 id="rewardTitle" style="color:var(--primary);margin-bottom:10px;">رائع!</h2>
-            <p id="rewardText" style="margin-bottom:20px;">لقد حصلت على مكافأة!</p>
-            <button class="btn-main" onclick="closeModalAndReturn()">استلام 🎊</button>
-        </div>
-    </div>
-    <script src="js/main.js"></script>
+    <script src="js/pixel-scene.js"></script>
     <script>
-        // =============================================
-        // Monster Battle Data
-        // =============================================
+        // Custom monster scripts adapted for the retro page layout
         const MONSTERS = {
-            high: {
-                emoji: '👹',
-                name: 'وحش الارتفاع!',
-                color: '#e17055',
-                actions: [
-                    { icon: '💧', text: 'اشرب كوباً كبيراً من الماء الآن' },
-                    { icon: '🚶', text: 'امشِ 10 دقائق في الهواء الطلق' },
-                    { icon: '🧘', text: 'استرخِ وتنفس بعمق 5 مرات' },
-                    { icon: '📋', text: 'أخبر والديك أو المشرف عنك' }
-                ],
-                msg: 'السكر مرتفع! اتبع هذه الخطوات الأربعة لهزيمته:',
-                rewardEmoji: '⚔️',
-                xpReward: 100,
-                gemReward: 5
-            },
-            low: {
-                emoji: '🥶',
-                name: 'وحش الانخفاض!',
-                color: '#0984e3',
-                actions: [
-                    { icon: '🧃', text: 'تناول عصيراً أو شراباً سكرياً فوراً' },
-                    { icon: '🍪', text: 'كُل بسكويتاً أو وجبة خفيفة سريعاً' },
-                    { icon: '⏰', text: 'انتظر 15 دقيقة ثم أعد قياس السكر' },
-                    { icon: '📋', text: 'أخبر شخصاً قريباً منك بمكانك الآن' }
-                ],
-                msg: 'السكر منخفض - تصرف بسرعة! اتبع هذه الخطوات:',
-                rewardEmoji: '🛡️',
-                xpReward: 100,
-                gemReward: 5
-            },
-            stress: {
-                emoji: '😤',
-                name: 'وحش التوتر!',
-                color: '#6c5ce7',
-                actions: [
-                    { icon: '🫧', text: 'تنفس: شهيق 4 ثوانٍ، ثم زفير 4 ثوانٍ' },
-                    { icon: '🎵', text: 'استمع لموسيقى هادئة أو صلِّ' },
-                    { icon: '✏️', text: 'اكتب ثلاثة أشياء تجعلك سعيداً' },
-                    { icon: '💬', text: 'تحدث مع شخص تثق به عن مخاوفك' }
-                ],
-                msg: 'التوتر يؤثر على السكر! اهزم وحش التوتر الآن:',
-                rewardEmoji: '🧠',
-                xpReward: 80,
-                gemReward: 4
-            },
-            lazy: {
-                emoji: '🛋️',
-                name: 'وحش الكسل!',
-                color: '#00b894',
-                actions: [
-                    { icon: '🏃', text: 'قم من مكانك الآن والتزم بالوقوف' },
-                    { icon: '💪', text: 'افعل 10 قفزات أو تمارين بسيطة' },
-                    { icon: '🚶', text: 'امشِ 5 دقائق في الغرفة أو الخارج' },
-                    { icon: '📅', text: 'ضع منبهاً للتحرك كل ساعة من اليوم' }
-                ],
-                msg: 'الجلوس الطويل يضر بصحتك! حرّك جسمك الآن:',
-                rewardEmoji: '⚡',
-                xpReward: 80,
-                gemReward: 3
-            }
+            low: { name: 'وحش الانخفاض (Monster Low)', actions: ['شرب عصير محلى', 'أكل وجبة خفيفة', 'الراحة قليلاً'] },
+            high: { name: 'وحش الارتفاع (Monster High)', actions: ['شرب ماء', 'أخذ الأنسولين (بمساعدة والدتك)', 'ممارسة حركة خفيفة'] }
         };
-
         let currentMonster = null;
-        let completedActions = 0;
-        let wonBattle = false;
-
-        // =============================================
-        // Start Battle
-        // =============================================
         function startBattle(type) {
-            currentMonster = { ...MONSTERS[type], type };
-            completedActions = 0;
-            wonBattle = false;
-
-            document.getElementById('monsterSelector').classList.add('hidden');
-            document.getElementById('monsterBattle').classList.remove('hidden');
-
-            document.getElementById('monsterEmoji').textContent = currentMonster.emoji;
-            document.getElementById('monsterName').textContent  = currentMonster.name;
-            document.getElementById('monsterMsg').textContent   = currentMonster.msg;
-            document.getElementById('monsterHP').style.width    = '100%';
-
-            const defeatBtn = document.getElementById('defeatBtn');
-            defeatBtn.classList.remove('visible');
-
-            buildActions();
-            updateBattleProgress();
+            currentMonster = MONSTERS[type];
+            document.getElementById('currentMonsterName').innerText = currentMonster.name;
+            let actionsHtml = currentMonster.actions.map((act, i) => 
+                `<div style="text-align:right; margin:10px 0; background:#f8fafc; padding:10px; border-radius:10px; border:2px solid #e2e8f0; display:flex; align-items:center; gap:10px;">
+                    <input type="checkbox" id="act${i}" onchange="checkActions()" style="width:20px; height:20px;"> 
+                    <label for="act${i}" style="color:#334155; font-weight:bold; cursor:pointer; flex:1;">${act}</label>
+                </div>`
+            ).join('');
+            document.getElementById('monsterActions').innerHTML = actionsHtml;
+            document.getElementById('battleZone').classList.remove('hidden');
+            document.getElementById('defeatBtn').style.display = 'none';
         }
-
-        function buildActions() {
-            const container = document.getElementById('battleActions');
-            container.innerHTML = '';
-            currentMonster.actions.forEach((action, i) => {
-                const div = document.createElement('div');
-                div.className = 'battle-action-item';
-                div.id = 'battle-action-' + i;
-                div.innerHTML = `
-                    <span class="ba-icon">${action.icon}</span>
-                    <span class="ba-text">${action.text}</span>
-                    <span class="ba-check" id="battle-check-${i}">○</span>
-                `;
-                div.onclick = () => completeAction(i, div);
-                container.appendChild(div);
-            });
+        function checkActions() {
+            let inputs = document.querySelectorAll('#monsterActions input');
+            let allChecked = Array.from(inputs).every(i => i.checked);
+            document.getElementById('defeatBtn').style.display = allChecked ? 'block' : 'none';
         }
-
-        function completeAction(index, el) {
-            if (el.classList.contains('done')) return;
-            el.classList.add('done');
-            el.onclick = null;
-            document.getElementById('battle-check-' + index).textContent = '✅';
-            completedActions++;
-
-            // Damage the monster
-            const hpPct = 100 - (completedActions / currentMonster.actions.length) * 100;
-            document.getElementById('monsterHP').style.width = hpPct + '%';
-
-            // Shake the monster emoji
-            const emoji = document.getElementById('monsterEmoji');
-            emoji.style.animation = 'none';
-            void emoji.offsetWidth;
-            emoji.style.animation = 'monsterHurt 0.4s ease-in-out';
-
-            updateBattleProgress();
-
-            if (completedActions === currentMonster.actions.length) {
-                document.getElementById('defeatBtn').classList.add('visible');
-                document.getElementById('battleProgressText').textContent = '🎉 ممتاز! أنت جاهز لهزيمة الوحش نهائياً!';
-            }
+        function defeatMonster() {
+            let xp = parseInt(localStorage.getItem('heroXP') || 0) + 150;
+            localStorage.setItem('heroXP', xp);
+            if (typeof window.checkLevelUp === "function") window.checkLevelUp(xp); // Safe call
+            alert('تم الحصول على 150 نقطة خبرة! أنت بطل حقيقي لقد هزمت الوحش بنجاح!');
+            document.getElementById('battleZone').classList.add('hidden');
         }
-
-        function updateBattleProgress() {
-            if (completedActions < currentMonster.actions.length) {
-                const left = currentMonster.actions.length - completedActions;
-                document.getElementById('battleProgressText').textContent =
-                    completedActions + ' / ' + currentMonster.actions.length + ' خطوات — تبقى ' + left + ' خطوات';
-            }
-        }
-
-        function defeatMonsterFinal() {
-            if (wonBattle) return;
-            wonBattle = true;
-
-            // Award XP and Gems
-            addXP(currentMonster.xpReward);
-            addGems(currentMonster.gemReward);
-
-            // Track monsters defeated
-            let d = parseInt(localStorage.getItem('monstersDefeated') || '0');
-            d++;
-            localStorage.setItem('monstersDefeated', d);
-
-            showReward(
-                currentMonster.rewardEmoji,
-                '🎉 انتصرت على ' + currentMonster.name,
-                'حصلت على +' + currentMonster.xpReward + ' XP و +' + currentMonster.gemReward + ' 💎! أنت بطل حقيقي!'
-            );
-        }
-
-        function backToSelector() {
-            document.getElementById('monsterSelector').classList.remove('hidden');
-            document.getElementById('monsterBattle').classList.add('hidden');
-        }
-
-        function closeModalAndReturn() {
-            closeModal();
-            if (wonBattle) {
-                setTimeout(() => backToSelector(), 200);
-            }
-        }
-
-        // =============================================
-        // Auto-start from sugar-input.html redirect
-        // =============================================
-        document.addEventListener('DOMContentLoaded', () => {
-            const type = localStorage.getItem('monsterType');
-            if (type && MONSTERS[type]) {
-                localStorage.removeItem('monsterType');
-                startBattle(type);
-            }
-        });
     </script>
 </body>
 </html>

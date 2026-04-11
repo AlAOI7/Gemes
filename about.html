@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل التطبيق - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            border: 4px solid white;
+        }
+        .about-card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px dashed rgba(255, 107, 157, 0.3);
+            padding-bottom: 10px;
+        }
+        .about-card h3 {
+            color: var(--secondary);
+            margin: 15px 0 10px 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .about-card p {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .about-card ul {
+            padding-right: 20px;
+            margin-bottom: 15px;
+        }
+        .about-card li {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .section-badge {
+            background: var(--warning);
+            color: #333;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 45%;
+        }
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+        }
+        .slide-title {
+            background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+            color: white;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <main class="main-content" style="padding-top: 20px;">
+        <div style="padding: 0 20px;">
+            <a href="index.html" class="back-btn" style="display: inline-block; margin-bottom: 20px;">العودة للرئيسية ⬅️</a>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <h1 class="page-title">تفاصيل تصميم تطبيق "بطل السكري"</h1>
+                <p style="color: white; text-shadow: 1px 1px 0 #000;">تفصيل شامل للتصميم، الألوان، والنصوص</p>
+            </div>
+
+            <!-- النمط البصري -->
+            <div class="about-card">
+                <span class="section-badge">1</span>
+                <h2>النمط البصري والتصميم العام</h2>
+                <p>يعتمد التصميم بشكل كامل على نمط فن البكسل (Pixel Art)، وهو أسلوب مستوحى من ألعاب الفيديو الكلاسيكية (Retro Games). هذا النمط يضفي طابعاً مرحاً وجذاباً للأطفال، مما يقلل من رهبة التعامل مع مرض السكري ويحوله إلى تجربة ممتعة تشبه اللعب.</p>
+                <h3>العناصر البصرية المتكررة:</h3>
+                <ul>
+                    <li><strong>السماء والغيوم:</strong> خلفية زرقاء فاتحة مع غيوم بيضاء متناثرة بأسلوب البكسل.</li>
+                    <li><strong>الأرضية والطبيعة:</strong> استخدام العشب الأخضر، الأشجار، والزهور لإعطاء طابع حيوي وإيجابي.</li>
+                    <li><strong>المباني والعناصر الحضرية:</strong> ظهور مباني ملونة (متجر وردي/بنفسجي)، مقاعد حدائق خشبية، سيارات، وحافلات، مما يخلق بيئة متكاملة تشبه عالم اللعبة.</li>
+                    <li><strong>الشخصيات:</strong> شخصيات أطفال مصممة بأسلوب البكسل (بطل اللعبة)، بالإضافة إلى شخصيات تمثل "الوحوش" (مثل وحش السكر البنفسجي).</li>
+                    <li><strong>الأيقونات:</strong> استخدام أيقونات مثل النجمة الصفراء للترقيم، وشريط التوعية بالسكري (باللون الأزرق).</li>
+                </ul>
+            </div>
+
+            <!-- لوحة الألوان -->
+            <div class="about-card">
+                <span class="section-badge">2</span>
+                <h2>لوحة الألوان (Color Palette)</h2>
+                <p>تتميز لوحة الألوان بأنها زاهية، مبهجة، ومريحة للعين، وتتناسب مع الفئة العمرية المستهدفة (الأطفال).</p>
+                <div class="color-palette">
+                    <div class="color-item"><div class="color-swatch" style="background:var(--sky);"></div><span><strong>الأزرق الفاتح (السماء):</strong> الهدوء والاتساع.</span></div>
+                    <div class="color-item"><div class="color-swatch" style="background:#5db84e;"></div><span><strong>الأخضر:</strong> العشب والأشجار، يرمز للصحة.</span></div>
+                    <div class="color-item"><div class="color-swatch" style="background:#ffffff;"></div><span><strong>الأبيض:</strong> الغيوم والنصوص، للتباين.</span></div>
+                    <div class="color-item"><div class="color-swatch" style="background:var(--primary);"></div><span><strong>الوردي والبنفسجي:</strong> المباني والوحوش.</span></div>
+                    <div class="color-item"><div class="color-swatch" style="background:var(--warning);"></div><span><strong>الأصفر (النجوم والزهور):</strong> لون حيوي وجذاب.</span></div>
+                    <div class="color-item"><div class="color-swatch" style="background:var(--danger);"></div><span><strong>الأحمر/البرتقالي:</strong> الطوب والسيارات، لتوضيح التباين.</span></div>
+                </div>
+            </div>
+
+            <!-- النصوص والمحتوى -->
+            <div class="about-card">
+                <span class="section-badge">3</span>
+                <h2>محتوى العرض التقديمي (Slides)</h2>
+                <p>تم تقسيم المحتوى لعدة أقسام تشرح فكرة التطبيق ومميزاته. الخط المستخدم مقروء وواضح للطفل.</p>
+                
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <div class="slide-title">الصورة الأولى: فكرة البرنامج</div>
+                <h3>العنوان: GAME THE SUGAR HERO / SUGARY HERO</h3>
+                <p><strong>النص:</strong> برنامج "بطل السكري - SUGARY HERO" هو تطبيق تفاعلي يهدف إلى مساعدة أطفال السكري على التعامل مع حالتهم الصحية بطريقة ممتعة وبسيطة. يعتمد البرنامج على تحويل الروتين اليومي للطفل إلى لعبة مغامرات حيث يكون الطفل البطل.</p>
+                <p>كل مهمة صحية يقوم بها، مثل قياس السكر، أخذ الأنسولين، شرب الماء، أو اختيار وجبة صحية تمنحه نقاطاً ومكافآت داخل اللعبة. عند ارتفاع أو انخفاض السكر، يظهر وحش خاص يمثل هذا التغير، ويجب على الطفل اتباع التعليمات الصحية للتغلب عليه.</p>
+                <p>يقدم البرنامج أيضاً تحديات يومية وأسبوعية، قصص تعليمية، وشخصيات كرتونية تساعد الطفل على فهم حالته بثقة، وتقليل الخوف والضغط النفسي، وتعزيز شعوره بالقدرة والسيطرة على صحته بطريقة ممتعة وشيقة.</p>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <div class="slide-title">الصورة الثانية: إنشاء شخصية البطل</div>
+                <h3>العنوان: SUGARY GAME - إنشاء شخصية البطل</h3>
+                <ul>
+                    <li>يختار الطفل تصميم الشخصية: الشعر، الملابس، الألوان.</li>
+                    <li>يشعر الطفل بأن البطل يمثله ويعكس شخصيته.</li>
+                    <li>كلما اعتنى الطفل بصحته، تتطور شخصية البطل وتزداد قوته.</li>
+                    <li>يعزز هذا الجانب ارتباط الطفل بالتطبيق واستمراره فيه.</li>
+                </ul>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <div class="slide-title">الصورة الثالثة: كيف يساعد البرنامج الأطفال؟</div>
+                <h3>العنوان: SUGARY GAME - كيف يساعد البرنامج الأطفال على التعايش؟</h3>
+                <p><strong>النص التمهيدي:</strong> مرض السكري عند الأطفال يحتاج متابعة يومية مستمرة، وهذا الشي يسبب لهم توتر وملل وصعوبة في الالتزام. لذلك تم تصميم برنامج "بطل السكري" ليحول الروتين الصحي إلى تجربة ممتعة تشبه اللعب...</p>
+                <ul>
+                    <li>يحول المرض من عبء إلى لعبة ممتعة.</li>
+                    <li>يقلل الخوف من الإبر والارتفاعات والانخفاضات.</li>
+                    <li>يساعد الطفل على فهم جسمه وننمط حياته.</li>
+                    <li>يعزز ثقته بنفسه.</li>
+                    <li>يبني عادات صحية طويلة المدى بطريقة غير مؤلمة.</li>
+                </ul>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <div class="slide-title">الصورة الرابعة: نظام الوحوش والتحديات</div>
+                <h3>القسم الأول: نظام الوحوش</h3>
+                <ul>
+                    <li>يمثل ارتفاع السكر: Monster High.</li>
+                    <li>يمثل انخفاض السكر: Monster Low.</li>
+                </ul>
+                <p>عند تسجيل قراءة غير طبيعية يظهر الوحش. وللتغلب عليه يجب تنفيذ التعليمات (شرب ماء، أكل وجبة صغيرة، الراحة قليلاً). بعد ذلك يضغط "هزمت الوحش" وينتقل لمستوى آمن.</p>
+                
+                <h3>القسم الثاني: التحديات</h3>
+                <p><strong>اليومية:</strong> تسجيل السكر، شرب ماء، اختيار وجبة صحية، نشاط بدني بسيط.<br>
+                <strong>الأسبوعية:</strong> أسبوع بدون مشروبات غازية، خمسة أيام التزام بقياس السكر، إكمال 10 مهام صحية.<br>
+                عند النجاح يحصل الطفل على "صندوق كنز".</p>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <div class="slide-title">الصورة الخامسة: القصص التعليمية وزاوية الوالدين</div>
+                <h3>القسم الأول: القصص التعليمية</h3>
+                <ul>
+                    <li>كل أسبوع تظهر قصة قصيرة لبطل لديه السكري.</li>
+                    <li>يتعلم الطفل فيها كيفية التعامل مع المواقف الصعبة.</li>
+                    <li>القصص تساعد الطفل نفسياً على تقبل حالته وتشعره بأنه ليس وحده.</li>
+                    <li>هذا يعزز الوعي والفهم بطريقة لطيفة وقريبة من الأطفال.</li>
+                </ul>
+                
+                <h3>القسم الثاني: زاوية الوالدين</h3>
+                <ul>
+                    <li>متابعة مستوى التزام الطفل اليومي.</li>
+                    <li>عرض رسومات بيانية لقراءات السكر.</li>
+                    <li>تنبيهات عند وجود ارتفاع أو انخفاض وضمان التصرف السريع.</li>
+                    <li>نصائح غذائية وطبية مبسطة للآباء.</li>
+                </ul>
+                <p>كل ذلك دون الضغط على الطفل، ليظل التطبيق مكانه الآمن والممتع.</p>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 40px;">
+                <a href="index.html" class="btn-main" style="text-decoration: none;">العودة للرئيسية 🚀</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

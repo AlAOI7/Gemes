@@ -5,40 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SUGARY HERO - بطل السكري</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .pixel-bg { direction: ltr; }
+        .retro-scene { direction: ltr; }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .pixel-cloud::before, .pixel-cloud::after { display: none; }
+        .pixel-cloud { background: none; width: 12vmax; height: 8vmax; border-radius: 0; filter: opacity(0.9); }
+    </style>
 </head>
-<body>
+<body style="overflow: hidden;">
     <div class="pixel-bg">
-        <div class="pixel-cloud cloud-1"></div>
-        <div class="pixel-cloud cloud-2"></div>
-        <div class="pixel-cloud cloud-3"></div>
-        <div class="pixel-cloud cloud-4"></div>
+        <div class="pixel-cloud cloud-1" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-2" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-3" data-sprite="cloud-shape"></div>
+        <div class="pixel-cloud cloud-4" data-sprite="cloud-shape"></div>
+        
+        <div class="logo-stars" style="position:absolute; top:20%; left:15%; font-size:3vmax; color:#fbbf24; text-shadow:2px 2px 0 #000;">✦</div>
+        <div class="logo-stars" style="position:absolute; top:12%; right:22%; font-size:2vmax; color:#fbbf24; text-shadow:2px 2px 0 #000;">✦</div>
+        <div class="logo-stars" style="position:absolute; top:28%; right:15%; font-size:4vmax; color:#fbbf24; text-shadow:3px 3px 0 #000;">✦</div>
+        <div class="logo-stars" style="position:absolute; top:32%; left:25%; font-size:2.5vmax; color:#fbbf24; text-shadow:2px 2px 0 #000;">✦</div>
+        <div class="logo-stars" style="position:absolute; top:40%; right:35%; font-size:1.5vmax; color:#fbbf24; text-shadow:2px 2px 0 #000;">✦</div>
     </div>
+    
+    <div class="sky-title-container" style="position: absolute; top: 12%; left: 0; width: 100%; text-align: center; z-index: 5; direction: ltr;">
+        <h1 style="font-family: var(--pixel); font-size: 8vmax; color: white; text-shadow: 6px 6px 0px #1e3a8a, -2px -2px 0px #1e3a8a, 2px -2px 0px #1e3a8a, -2px 2px 0px #1e3a8a; margin: 0; letter-spacing: 2px;">GAME</h1>
+        <h2 style="font-family: var(--pixel); font-size: 2vmax; color: #111; margin-top: 15px; letter-spacing: 2px; text-shadow: 1px 1px 0px rgba(255,255,255,0.7);">THE SUGAR HERO</h2>
+    </div>
+
+    <!-- The actual scene layout over the ground -->
+    <div class="retro-scene" style="position: absolute; bottom: 40px; left: 0; width: 100%; height: 35vh; z-index: 10;">
+        
+        <!-- Far Left: Ribbon & Tree -->
+        <div style="position: absolute; left: 0; bottom: 0; width: 30%;">
+            <div data-sprite="tree" style="width: 100%; height: 35vh; position:absolute; bottom:0; left:-15%;"></div>
+            <div data-sprite="monster" style="width: 6vmax; height: 6vmax; position:absolute; right: 0; bottom: 1vh; z-index: 12;"></div>
+            <div data-sprite="ribbon" style="width: 8vmax; height: 11vmax; position:absolute; left: 5%; bottom: -2vh; z-index:20; filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.4));"></div>
+        </div>
+
+        <!-- Left Bench + Cup -->
+        <div style="position: absolute; left: 20%; bottom: 1vh; width: 18%; z-index: 6;">
+            <div data-sprite="bench" style="width: 100%; height: 12vh;"></div>
+            <div data-sprite="cup" style="width: 5vmax; height: 6vmax; position:absolute; top:-3.5vmax; left: 50%; transform: translateX(-50%);"></div>
+        </div>
+
+        <!-- Center Characters -->
+        <div style="position: absolute; left: 38%; width: 24%; bottom: 0; height: 16vh; z-index: 15; display:flex; justify-content: space-around; align-items:flex-end;">
+            <div data-sprite="girl" style="width: 7vmax; height: 12vmax; filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));"></div>
+            <div style="display:flex; align-items:flex-end; gap:5px;">
+                <div data-sprite="dog" style="width: 4vmax; height: 4vmax; filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.3)); margin-bottom: 5px;"></div>
+                <div data-sprite="boy" style="width: 7vmax; height: 12vmax; filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));"></div>
+            </div>
+        </div>
+
+        <!-- Right Bench + Key -->
+        <div style="position: absolute; right: 20%; bottom: 1vh; width: 18%; z-index: 6;">
+            <div data-sprite="bench" style="width: 100%; height: 12vh;"></div>
+            <div data-sprite="key" style="width: 4vmax; height: 5vmax; position:absolute; top:-2vmax; left: 60%; transform: translateX(-50%);"></div>
+        </div>
+
+        <!-- Far Right: Tree -->
+        <div style="position: absolute; right: 0; bottom: 0; width: 30%; z-index:5;">
+            <div data-sprite="tree" style="width: 100%; height: 35vh; position:absolute; bottom:0; right:-15%;"></div>
+        </div>
+    </div>
+
+    <!-- The ground -->
     <div class="ground-layer">
         <div class="ground-grass"></div>
         <div class="ground-bricks"></div>
     </div>
-    <main class="main-content">
-        <section id="welcomeScreen" class="screen active">
-            <div class="welcome-screen">
-                <div class="big-logo-container">
-                    <div class="logo-badge">🩺 لعبة توعية السكري</div>
-                    <span class="main-logo">SUGARY<br>HERO</span>
-                    <div class="logo-arabic-row">
-                        <span class="logo-subtitle">بطل السكري</span>
-                        <span class="diabetes-icon">🩸</span>
-                    </div>
-                    <div class="logo-stars">⭐⭐⭐</div>
-                </div>
-                <div class="hero-illustration">🦸‍♂️</div>
-                <div class="welcome-card">
-                    <h2>مرحباً بك يا بطل! 🎮</h2>
-                    <p>حول رحلتك الصحية إلى مغامرة ممتعة. اهزم وحوش السكر واجمع الجوائز لتصبح البطل الأقوى!</p>
-                    <a href="creator.html" class="btn-main">ابدأ المغامرة 🚀</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <script src="js/characters.js"></script>
-    <script src="js/main.js"></script>
+
+    <!-- Start interaction overlay -->
+    <a href="dashboard.html" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; text-decoration: none; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div style="margin-top: 50vh; font-family: var(--pixel); color: white; font-size: 2.5vmax; animation: blink 1.5s infinite; text-shadow: 4px 4px 0 black;">PRESS START</div>
+    </a>
+
+    <script src="js/pixel-scene.js"></script>
 </body>
 </html>

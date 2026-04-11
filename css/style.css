@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 :root {
     --primary: #ff6b9d;
@@ -14,7 +15,7 @@
     --text: #2d3436;
     --text-light: #636e72;
     --card-bg: rgba(255, 255, 255, 0.95);
-    --pixel: 'Courier New', monospace;
+    --pixel: 'Press Start 2P', 'Courier New', monospace;
     --body: 'Cairo', sans-serif;
 }
 
@@ -27,7 +28,7 @@
 
 body {
     font-family: var(--body);
-    background: linear-gradient(180deg, #4ab8f0 0%, #7ec8f0 60%, #a8d8ea 100%);
+    background: #6eb6ff;
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--text);
@@ -94,8 +95,9 @@ body {
     left: 0;
     width: 100%;
     height: 80px;
-    z-index: 1;
+    z-index: 10;
     pointer-events: none;
+    image-rendering: pixelated;
 }
 
 .ground-grass {
@@ -104,8 +106,13 @@ body {
     left: 0;
     width: 100%;
     height: 40px;
-    background: repeating-linear-gradient(90deg, #4a9e3f 0px, #4a9e3f 8px, #3a7e2f 8px, #3a7e2f 16px);
-    border-top: 4px solid #5db84e;
+    background: #0ea5e9; /* Behind grass */
+    background-image: 
+        linear-gradient(45deg, #15803d 25%, transparent 25%, transparent 75%, #15803d 75%, #15803d), 
+        linear-gradient(45deg, #15803d 25%, #22c55e 25%, #22c55e 75%, #15803d 75%, #15803d);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    border-top: 4px solid #4ade80;
 }
 
 .ground-bricks {
@@ -114,8 +121,13 @@ body {
     left: 0;
     width: 100%;
     height: 40px;
-    background: repeating-linear-gradient(90deg, #d4a056 0px, #d4a056 28px, #c4904a 28px, #c4904a 30px, #d4a056 30px, #d4a056 58px, #c4904a 58px, #c4904a 60px);
-    border-top: 3px solid #b07832;
+    background-color: #ea580c;
+    background-image: 
+        linear-gradient(#9a3412 2px, transparent 2px),
+        linear-gradient(90deg, #9a3412 2px, transparent 2px),
+        linear-gradient(90deg, #9a3412 2px, transparent 2px);
+    background-size: 32px 16px, 32px 16px, 32px 16px;
+    background-position: 0 0, 0 0, 16px 8px;
 }
 
 /* Layout */
