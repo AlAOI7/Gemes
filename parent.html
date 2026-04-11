@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زاوية الوالدين - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <div class="game-header">
+        <div class="game-logo-small">SUGARY HERO 🩸</div>
+    </div>
+    <main class="main-content">
+        <section id="parentScreen" class="screen active">
+            <h2 class="page-title">👨‍👩‍👧 زاوية الوالدين</h2>
+
+            <!-- PIN دخول الوالدين -->
+            <div id="parentLock" class="parent-lock-screen">
+                <div class="lock-icon">🔐</div>
+                <h3>منطقة الوالدين</h3>
+                <p>هذه المنطقة مخصصة للوالدين. أدخل الرمز السري للدخول.</p>
+                <div class="pin-inputs">
+                    <input type="number" class="pin-digit" id="pin1" maxlength="1" oninput="movePin(this,'pin2')" min="0" max="9">
+                    <input type="number" class="pin-digit" id="pin2" maxlength="1" oninput="movePin(this,'pin3')" min="0" max="9">
+                    <input type="number" class="pin-digit" id="pin3" maxlength="1" oninput="movePin(this,'pin4')" min="0" max="9">
+                    <input type="number" class="pin-digit" id="pin4" maxlength="1" oninput="checkPin()" min="0" max="9">
+                </div>
+                <div id="pinError" class="pin-error hidden">❌ الرمز غير صحيح. الرمز الافتراضي: 1234</div>
+                <button class="btn-main" style="margin-top:15px;" onclick="verifyPin()">دخول 🔓</button>
+                <p style="margin-top:15px; font-size:12px; color:var(--text-light);">الرمز الافتراضي: 1234</p>
+            </div>
+
+            <!-- محتوى الوالدين (مخفي حتى الدخول) -->
+            <div id="parentContent" class="hidden">
+                <button class="back-btn" onclick="lockParent()">🔒 قفل المنطقة</button>
+
+                <!-- إحصاءات الطفل -->
+                <div class="parent-hero-card">
+                    <div class="parent-hero-avatar" id="parentAvatar">👦</div>
+                    <div>
+                        <h3 id="parentHeroName">البطل</h3>
+                        <p style="font-size:13px; color:var(--text-light);">مستوى 5 | 120 نقطة خبرة</p>
+                    </div>
+                </div>
+
+                <!-- إحصاءات السكر -->
+                <div class="parent-stats">
+                    <div class="p-stat-card">
+                        <span class="p-stat-icon">🩸</span>
+                        <span class="p-stat-val" id="avgSugar">-</span>
+                        <span class="p-stat-label">متوسط السكر</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-icon">📊</span>
+                        <span class="p-stat-val" id="readingsCount">-</span>
+                        <span class="p-stat-label">عدد القراءات</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-icon">✅</span>
+                        <span class="p-stat-val" id="tasksCompleted">-</span>
+                        <span class="p-stat-label">مهام مكتملة</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-icon">⚔️</span>
+                        <span class="p-stat-val" id="monstersDefeated">-</span>
+                        <span class="p-stat-label">وحوش مهزومة</span>
+                    </div>
+                </div>
+
+                <!-- مخطط السكر الأسبوعي -->
+                <div class="chart-container">
+                    <h4 style="margin-bottom: 15px;">📈 مخطط قراءات السكر</h4>
+                    <div class="sugar-chart" id="sugarChart">
+                        <!-- يُملأ ديناميكياً -->
+                    </div>
+                    <div class="chart-legend">
+                        <span style="color:var(--accent);">■ طبيعي</span>
+                        <span style="color:var(--danger);">■ مرتفع</span>
+                        <span style="color:var(--warning);">■ منخفض</span>
+                    </div>
+                    <div class="chart-days" id="chartDays"></div>
+                </div>
+
+                <!-- سجل القراءات -->
+                <div class="creator-container" style="margin-bottom:20px;">
+                    <h4 style="margin-bottom:15px;">📋 سجل آخر القراءات</h4>
+                    <div id="readingsList">
+                        <div class="reading-item">
+                            <span class="reading-time">اليوم - 8:00 ص</span>
+                            <span class="reading-val normal">120 م/د</span>
+                            <span class="reading-status">✅ طبيعي</span>
+                        </div>
+                        <div class="reading-item">
+                            <span class="reading-time">اليوم - 12:30 م</span>
+                            <span class="reading-val high">210 م/د</span>
+                            <span class="reading-status">⚠️ مرتفع</span>
+                        </div>
+                        <div class="reading-item">
+                            <span class="reading-time">أمس - 7:00 م</span>
+                            <span class="reading-val low">65 م/د</span>
+                            <span class="reading-status">🔻 منخفض</span>
+                        </div>
+                        <div class="reading-item">
+                            <span class="reading-time">أمس - 9:00 ص</span>
+                            <span class="reading-val normal">135 م/د</span>
+                            <span class="reading-status">✅ طبيعي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تنبيهات -->
+                <div class="creator-container">
+                    <h4 style="margin-bottom:15px;">🔔 التنبيهات والتوصيات</h4>
+                    <div class="alert-item alert-warning">
+                        ⚠️ كان هناك ارتفاع في السكر اليوم. تأكد من الجرعة المناسبة.
+                    </div>
+                    <div class="alert-item alert-danger">
+                        🔻 انخفاض السكر أمس - ربما يحتاج وجبة خفيفة قبل النوم.
+                    </div>
+                    <div class="alert-item alert-success">
+                        ✅ أكمل 3 مهام يومية اليوم. استمرار ممتاز!
+                    </div>
+                    <div class="alert-item alert-info">
+                        💡 موعد مراجعة الطبيب: الأسبوع القادم. لا تنسَ!
+                    </div>
+                </div>
+
+                <!-- إعدادات -->
+                <div class="creator-container" style="margin-top:20px;">
+                    <h4 style="margin-bottom:15px;">⚙️ إعدادات الوالدين</h4>
+                    <div class="setting-row">
+                        <span>حد السكر المرتفع (م/ديسيلتر)</span>
+                        <input type="number" class="setting-input" value="180" id="highThreshold">
+                    </div>
+                    <div class="setting-row">
+                        <span>حد السكر المنخفض (م/ديسيلتر)</span>
+                        <input type="number" class="setting-input" value="70" id="lowThreshold">
+                    </div>
+                    <div class="setting-row">
+                        <span>تغيير رمز الوالدين</span>
+                        <input type="number" class="setting-input" placeholder="رمز جديد" id="newPin" maxlength="4">
+                    </div>
+                    <button class="btn-main" style="width:100%; max-width:none; margin-top:15px; background:linear-gradient(135deg, var(--secondary), #5b4cc4);" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>التحديات</span>
+        </a>
+        <a href="sugar-input.html" class="nav-item">
+            <span class="nav-icon">🩸</span>
+            <span>القياس</span>
+        </a>
+        <a href="parent.html" class="nav-item active">
+            <span class="nav-icon">👪</span>
+            <span>الوالدين</span>
+        </a>
+    </nav>
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal-content">
+            <div style="font-size: 80px; margin-bottom: 15px;" class="reward-emoji">🎁</div>
+            <h2 id="rewardTitle" style="color: var(--primary); margin-bottom: 10px;">رائع!</h2>
+            <p id="rewardText" style="margin-bottom: 20px;">لقد حصلت على مكافأة!</p>
+            <button class="btn-main" onclick="closeModal()">استلام</button>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        const DEFAULT_PIN = '1234';
+
+        function movePin(el, nextId) {
+            if (el.value.length >= 1 && nextId) {
+                document.getElementById(nextId).focus();
+            }
+        }
+
+        function getPin() {
+            return document.getElementById('pin1').value +
+                   document.getElementById('pin2').value +
+                   document.getElementById('pin3').value +
+                   document.getElementById('pin4').value;
+        }
+
+        function checkPin() {
+            if (getPin().length === 4) verifyPin();
+        }
+
+        function verifyPin() {
+            const savedPin = localStorage.getItem('parentPin') || DEFAULT_PIN;
+            if (getPin() === savedPin) {
+                document.getElementById('parentLock').classList.add('hidden');
+                document.getElementById('parentContent').classList.remove('hidden');
+                loadParentData();
+            } else {
+                document.getElementById('pinError').classList.remove('hidden');
+                ['pin1','pin2','pin3','pin4'].forEach(id => document.getElementById(id).value = '');
+                document.getElementById('pin1').focus();
+            }
+        }
+
+        function lockParent() {
+            document.getElementById('parentLock').classList.remove('hidden');
+            document.getElementById('parentContent').classList.add('hidden');
+            ['pin1','pin2','pin3','pin4'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('pinError').classList.add('hidden');
+        }
+
+        function loadParentData() {
+            // تحميل بيانات البطل
+            const name = localStorage.getItem('heroName') || 'البطل';
+            const emoji = localStorage.getItem('heroEmoji') || '👦';
+            document.getElementById('parentHeroName').textContent = name;
+            document.getElementById('parentAvatar').textContent = emoji;
+
+            // إحصاءات وهمية تجريبية
+            document.getElementById('avgSugar').textContent = '145';
+            document.getElementById('readingsCount').textContent = '12';
+            document.getElementById('tasksCompleted').textContent = '8';
+            document.getElementById('monstersDefeated').textContent = '3';
+
+            // رسم المخطط
+            drawChart();
+        }
+
+        function drawChart() {
+            const data = [120, 185, 95, 145, 165, 75, 130];
+            const days = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+            const chart = document.getElementById('sugarChart');
+            const daysDiv = document.getElementById('chartDays');
+            chart.innerHTML = '';
+            daysDiv.innerHTML = '';
+
+            data.forEach((val, i) => {
+                let color = 'var(--accent)';
+                if (val > 180) color = 'var(--danger)';
+                else if (val < 70) color = 'var(--warning)';
+
+                const maxH = 120;
+                const h = Math.max(20, (val / 250) * maxH);
+
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.cssText = `height:${h}px; background:${color};`;
+                bar.title = `${days[i]}: ${val}`;
+                chart.appendChild(bar);
+
+                const day = document.createElement('span');
+                day.textContent = days[i];
+                daysDiv.appendChild(day);
+            });
+        }
+
+        function saveSettings() {
+            const high = document.getElementById('highThreshold').value;
+            const low = document.getElementById('lowThreshold').value;
+            const newPin = document.getElementById('newPin').value;
+
+            localStorage.setItem('highThreshold', high);
+            localStorage.setItem('lowThreshold', low);
+            if (newPin && newPin.length === 4) {
+                localStorage.setItem('parentPin', newPin);
+            }
+            showReward('⚙️', 'تم الحفظ!', 'تم حفظ إعدادات الوالدين بنجاح.');
+        }
+    </script>
+</body>
+</html>

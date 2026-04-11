@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحديات - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== Task Page Styles ===== */
+        .tasks-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 8px;
+            border: none;
+            border-radius: 15px;
+            font-family: var(--body);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            background: rgba(255,255,255,0.5);
+            color: var(--text);
+            transition: all 0.25s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Progress Bar */
+        .tasks-progress-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .progress-count {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary);
+            background: #fff0f5;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        .progress-track {
+            background: #eee;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #ff4d8d);
+            border-radius: 7px;
+            transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+            width: 0%;
+        }
+
+        .progress-fill.weekly {
+            background: linear-gradient(90deg, var(--secondary), #8b5cf6);
+        }
+
+        .progress-stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        /* Task Cards */
+        .task-card {
+            background: white;
+            border-radius: 18px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: stretch;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .task-card:hover:not(.done) {
+            transform: translateX(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(255,107,157,0.15);
+        }
+
+        .task-card.done {
+            background: #f0fff4;
+            border-color: var(--accent);
+            cursor: default;
+        }
+
+        .task-card.done::after {
+            content: '✅ تم!';
+            position: absolute;
+            top: 0; right: 0;
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 0 0 0 12px;
+        }
+
+        .task-color-bar {
+            width: 6px;
+            flex-shrink: 0;
+            background: var(--primary);
+            border-radius: 0;
+        }
+
+        .task-card.done .task-color-bar {
+            background: var(--accent);
+        }
+
+        .task-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            flex: 1;
+        }
+
+        .task-icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            background: #f5f5ff;
+        }
+
+        .task-card.done .task-icon-circle {
+            background: #e0f7ee;
+        }
+
+        .task-text-group {
+            flex: 1;
+        }
+
+        .task-title-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .task-desc-text {
+            font-size: 11px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .task-xp-badge {
+            background: linear-gradient(135deg, var(--warning), #ffaa00);
+            color: #333;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(255,200,0,0.3);
+        }
+
+        .task-card.done .task-xp-badge {
+            background: linear-gradient(135deg, var(--accent), #00c99a);
+            color: white;
+        }
+
+        /* All Done Banner */
+        .all-done-banner {
+            background: linear-gradient(135deg, #00b894, #00cba0);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            display: none;
+            animation: popIn 0.4s ease-out;
+        }
+
+        .all-done-banner.visible { display: block; }
+
+        .all-done-icon { font-size: 50px; margin-bottom: 8px; }
+        .all-done-title { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+        .all-done-text { font-size: 14px; opacity: 0.9; }
+
+        /* Task complete animation */
+        @keyframes taskComplete {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes xpFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+        }
+
+        .xp-float {
+            position: fixed;
+            font-size: 22px;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            animation: xpFloat 1.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <div class="game-header">
+        <div class="game-logo-small">SUGARY HERO 🩸</div>
+        <div class="header-stats">
+            <div class="stat-badge">💎 <span id="userGems">0</span></div>
+            <div class="stat-badge">⭐ <span id="userXP">0</span></div>
+        </div>
+    </div>
+    <main class="main-content">
+        <section id="tasksScreen" class="screen active">
+            <h2 class="page-title">🏆 التحديات</h2>
+
+            <!-- التبويب -->
+            <div class="tasks-tabs">
+                <button class="tab-btn active" id="tab-daily-btn" onclick="showTab('daily', this)">📅 يومية</button>
+                <button class="tab-btn" id="tab-weekly-btn" onclick="showTab('weekly', this)">📆 أسبوعية</button>
+            </div>
+
+            <!-- ===== المهام اليومية ===== -->
+            <div id="daily-tab" class="tab-content active">
+
+                <!-- شريط التقدم اليومي -->
+                <div class="tasks-progress-card">
+                    <div class="progress-header">
+                        <span class="progress-title">📅 تقدم اليوم</span>
+                        <span class="progress-count" id="daily-progress-text">0 / 4</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="daily-progress-bar"></div>
+                    </div>
+                    <div class="progress-stars" id="daily-stars">
+                        <span style="opacity:0.3">⭐</span>
+                        <span style="opacity:0.3">⭐</span>
+                        <span style="opacity:0.3">⭐</span>
+                        <span style="opacity:0.3">⭐</span>
+                    </div>
+                </div>
+
+                <!-- قائمة المهام اليومية -->
+                <div id="daily-tasks-list">
+                    <div class="task-card" id="daily-task-0" onclick="completeTask('daily', 0, 20, this)">
+                        <div class="task-color-bar" style="background:#00b894;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">💧</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">شرب 5 أكواب ماء</div>
+                                <div class="task-desc-text">الماء يساعد جسمك على تنظيم السكر بشكل طبيعي</div>
+                            </div>
+                            <span class="task-xp-badge">+20 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="daily-task-1" onclick="completeTask('daily', 1, 30, this)">
+                        <div class="task-color-bar" style="background:#6c5ce7;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🥗</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">اختيار وجبة صحية</div>
+                                <div class="task-desc-text">تجنب السكر والدهون الزائدة في وجباتك</div>
+                            </div>
+                            <span class="task-xp-badge">+30 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="daily-task-2" onclick="completeTask('daily', 2, 50, this)">
+                        <div class="task-color-bar" style="background:#ff6b9d;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🏃</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">ممارسة الرياضة 20 دقيقة</div>
+                                <div class="task-desc-text">المشي أو الركض في الهواء الطلق</div>
+                            </div>
+                            <span class="task-xp-badge">+50 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="daily-task-3" onclick="completeTask('daily', 3, 25, this)">
+                        <div class="task-color-bar" style="background:#fdcb6e;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🩸</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">قياس السكر 3 مرات</div>
+                                <div class="task-desc-text">سجل قراءاتك للتتبع الدقيق ومراقبة صحتك</div>
+                            </div>
+                            <span class="task-xp-badge">+25 ⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لافتة الإنجاز الكامل -->
+                <div class="all-done-banner" id="daily-all-done">
+                    <div class="all-done-icon">🎉</div>
+                    <div class="all-done-title">أنجزت اليوم بالكامل!</div>
+                    <div class="all-done-text">أداء بطولي! عد غدًا لتحديات جديدة.</div>
+                </div>
+
+            </div>
+
+            <!-- ===== المهام الأسبوعية ===== -->
+            <div id="weekly-tab" class="tab-content">
+
+                <!-- شريط التقدم الأسبوعي -->
+                <div class="tasks-progress-card">
+                    <div class="progress-header">
+                        <span class="progress-title">📆 تقدم الأسبوع</span>
+                        <span class="progress-count" id="weekly-progress-text">0 / 4</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill weekly" id="weekly-progress-bar"></div>
+                    </div>
+                    <div class="progress-stars" id="weekly-stars">
+                        <span style="opacity:0.3">🏆</span>
+                        <span style="opacity:0.3">🏆</span>
+                        <span style="opacity:0.3">🏆</span>
+                        <span style="opacity:0.3">🏆</span>
+                    </div>
+                </div>
+
+                <!-- قائمة المهام الأسبوعية -->
+                <div id="weekly-tasks-list">
+                    <div class="task-card" id="weekly-task-0" onclick="completeTask('weekly', 0, 150, this)">
+                        <div class="task-color-bar" style="background:#0984e3;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🎯</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">حافظ على السكر طبيعياً 5 أيام</div>
+                                <div class="task-desc-text">بين 70-180 ملجم/ديسيلتر لمدة خمسة أيام</div>
+                            </div>
+                            <span class="task-xp-badge">+150 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="weekly-task-1" onclick="completeTask('weekly', 1, 100, this)">
+                        <div class="task-color-bar" style="background:#00b894;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">📚</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">اقرأ 3 قصص من قصص الأبطال</div>
+                                <div class="task-desc-text">تعلم من تجارب أبطال حقيقيين مثلك</div>
+                            </div>
+                            <span class="task-xp-badge">+100 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="weekly-task-2" onclick="completeTask('weekly', 2, 200, this)">
+                        <div class="task-color-bar" style="background:#e17055;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🥊</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">اهزم 3 وحوش السكر</div>
+                                <div class="task-desc-text">تغلب على حالات الارتفاع والانخفاض بنجاح</div>
+                            </div>
+                            <span class="task-xp-badge">+200 ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="task-card" id="weekly-task-3" onclick="completeTask('weekly', 3, 120, this)">
+                        <div class="task-color-bar" style="background:#fdcb6e;"></div>
+                        <div class="task-body">
+                            <div class="task-icon-circle">🌟</div>
+                            <div class="task-text-group">
+                                <div class="task-title-text">أتمم جميع المهام اليومية يوماً كاملاً</div>
+                                <div class="task-desc-text">يوم بطولي ممتاز - أنجز كل المهام الأربعة في يوم واحد!</div>
+                            </div>
+                            <span class="task-xp-badge">+120 ⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لافتة الإنجاز الكامل الأسبوعي -->
+                <div class="all-done-banner" id="weekly-all-done">
+                    <div class="all-done-icon">🏆</div>
+                    <div class="all-done-title">أتممت أسبوعاً بطولياً!</div>
+                    <div class="all-done-text">أنت بطل حقيقي! عد الأسبوع القادم لتحديات جديدة.</div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="tasks.html" class="nav-item active">
+            <span class="nav-icon">🏆</span>
+            <span>التحديات</span>
+        </a>
+        <a href="sugar-input.html" class="nav-item">
+            <span class="nav-icon">🩸</span>
+            <span>القياس</span>
+        </a>
+        <a href="parent.html" class="nav-item">
+            <span class="nav-icon">👪</span>
+            <span>الوالدين</span>
+        </a>
+    </nav>
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal-content">
+            <div style="font-size:80px;margin-bottom:15px;" class="reward-emoji">🎁</div>
+            <h2 id="rewardTitle" style="color:var(--primary);margin-bottom:10px;">رائع!</h2>
+            <p id="rewardText" style="margin-bottom:20px;">لقد حصلت على مكافأة!</p>
+            <button class="btn-main" onclick="closeModal()">استلام 🎊</button>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        // =============================================
+        // Task State Management (with Daily/Weekly Reset)
+        // =============================================
+
+        const TODAY_KEY = new Date().toDateString();
+        const WEEK_KEY = getWeekKey();
+
+        function getWeekKey() {
+            const d = new Date();
+            const jan1 = new Date(d.getFullYear(), 0, 1);
+            const weekNum = Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+            return d.getFullYear() + '-W' + weekNum;
+        }
+
+        function loadTaskState(type) {
+            const storageKey = type === 'daily' ? 'daily-tasks-' + TODAY_KEY : 'weekly-tasks-' + WEEK_KEY;
+            return JSON.parse(localStorage.getItem(storageKey) || '{}');
+        }
+
+        function saveTaskState(type, state) {
+            const storageKey = type === 'daily' ? 'daily-tasks-' + TODAY_KEY : 'weekly-tasks-' + WEEK_KEY;
+            localStorage.setItem(storageKey, JSON.stringify(state));
+        }
+
+        function initTasksUI() {
+            ['daily', 'weekly'].forEach(type => {
+                const state = loadTaskState(type);
+                const count = Object.keys(state).length;
+
+                // Restore done state
+                Object.keys(state).forEach(idx => {
+                    const card = document.getElementById(type + '-task-' + idx);
+                    if (card) markCardDone(card, false);
+                });
+
+                updateProgress(type, count);
+            });
+        }
+
+        function completeTask(type, index, xp, cardEl) {
+            const state = loadTaskState(type);
+            if (state[index]) return; // Already done!
+
+            // Mark as done
+            markCardDone(cardEl, true);
+
+            // Save state
+            state[index] = { xp: xp, time: Date.now() };
+            saveTaskState(type, state);
+
+            const doneCount = Object.keys(state).length;
+            updateProgress(type, doneCount);
+
+            // Award XP
+            addXP(xp);
+
+            // Update global tasks counter
+            let total = parseInt(localStorage.getItem('tasksCompleted') || '0');
+            total++;
+            localStorage.setItem('tasksCompleted', total);
+
+            // Show floating XP
+            showXPFloat(xp, cardEl);
+
+            // Show reward after short delay
+            setTimeout(() => {
+                const msgs = [
+                    'استمر هكذا يا بطل! 💪',
+                    'أداء رائع جداً! 🌟',
+                    'هذا ما يجعلك بطلاً! ⚔️',
+                    'جسمك يشكرك على ذلك! 💚',
+                ];
+                showReward('⭐', 'مهمة مكتملة! +' + xp + ' XP', msgs[Math.floor(Math.random() * msgs.length)]);
+            }, 600);
+
+            // Check if all done
+            if (doneCount === 4) {
+                setTimeout(() => {
+                    document.getElementById(type + '-all-done').classList.add('visible');
+                    if (type === 'daily') {
+                        localStorage.setItem('lastDailyComplete', TODAY_KEY);
+                        // Award bonus for completing weekly task 3
+                        const weeklyState = loadTaskState('weekly');
+                        if (!weeklyState[3]) {
+                            weeklyState[3] = { xp: 120, time: Date.now() };
+                            saveTaskState('weekly', weeklyState);
+                            addXP(120);
+                            updateProgress('weekly', Object.keys(weeklyState).length);
+                        }
+                    }
+                }, 800);
+            }
+        }
+
+        function markCardDone(card, animate) {
+            card.classList.add('done');
+            card.onclick = null;
+
+            if (animate) {
+                card.style.animation = 'taskComplete 0.4s ease-out';
+            }
+        }
+
+        function updateProgress(type, count) {
+            const total = 4;
+            const pct = (count / total) * 100;
+
+            const bar = document.getElementById(type + '-progress-bar');
+            const text = document.getElementById(type + '-progress-text');
+            const stars = document.getElementById(type + '-stars');
+
+            if (bar) bar.style.width = pct + '%';
+            if (text) text.textContent = count + ' / ' + total;
+
+            if (stars) {
+                const starEls = stars.querySelectorAll('span');
+                const icon = type === 'daily' ? '⭐' : '🏆';
+                starEls.forEach((s, i) => {
+                    s.textContent = icon;
+                    s.style.opacity = i < count ? '1' : '0.25';
+                    if (i < count) s.style.filter = 'drop-shadow(0 0 4px gold)';
+                    else s.style.filter = 'none';
+                });
+            }
+        }
+
+        function showXPFloat(xp, nearEl) {
+            const rect = nearEl.getBoundingClientRect();
+            const el = document.createElement('div');
+            el.className = 'xp-float';
+            el.textContent = '+' + xp + ' XP ⭐';
+            el.style.left = (rect.right - 80) + 'px';
+            el.style.top = (rect.top + window.scrollY - 10) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1600);
+        }
+
+        function showTab(tab, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initTasksUI);
+    </script>
+</body>
+</html>

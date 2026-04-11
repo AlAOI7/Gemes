@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صمم بطلك - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== Creator Full Body Styles ===== */
+        .creator-page-title {
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 0 #000;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .creator-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* بطاقة المعاينة */
+        .preview-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .preview-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .preview-char-frame {
+            width: 140px;
+            height: 200px;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, #f0f8ff, #e8f0ff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--sky-dark);
+            padding: 10px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-char-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+
+        .preview-char-frame svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .preview-char-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* شبكة الشخصيات */
+        .chars-selection-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .chars-selection-label {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .chars-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .char-thumb {
+            background: #f8f9ff;
+            border: 2px solid #eee;
+            border-radius: 14px;
+            padding: 6px 4px 8px;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .char-thumb:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            background: #fff0f8;
+            box-shadow: 0 6px 15px rgba(255,107,157,0.2);
+        }
+
+        .char-thumb.selected {
+            border-color: var(--primary);
+            background: #fff0f8;
+            box-shadow: 0 0 0 3px rgba(255,107,157,0.3), 0 6px 15px rgba(255,107,157,0.25);
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .char-thumb svg {
+            width: 48px;
+            height: 72px;
+            display: block;
+        }
+
+        .char-thumb-name {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .char-thumb.selected .char-thumb-name {
+            color: var(--primary);
+        }
+
+        /* اسم البطل */
+        .name-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .name-label {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        /* Bounce animation for preview */
+        @keyframes charBounce {
+            0% { transform: scale(0.8) translateY(10px); opacity: 0; }
+            60% { transform: scale(1.05) translateY(-5px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .char-appear {
+            animation: charBounce 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <main class="main-content">
+        <section id="creatorScreen" class="screen active">
+            <h2 class="creator-page-title">⚔️ صمم بطلك الخاص</h2>
+
+            <div class="creator-layout">
+
+                <!-- معاينة الشخصية -->
+                <div class="preview-card">
+                    <div class="preview-label">معاينة بطلك</div>
+                    <div class="preview-char-frame" id="previewFrame">
+                        <!-- يُملأ ديناميكياً -->
+                    </div>
+                    <div class="preview-char-name" id="previewCharName">اختر شخصية</div>
+                </div>
+
+                <!-- اختيار الشخصية -->
+                <div class="chars-selection-card">
+                    <div class="chars-selection-label">🎮 اختر شخصيتك:</div>
+                    <div class="chars-grid" id="charsGrid">
+                        <!-- يُملأ ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- اسم البطل -->
+                <div class="name-card">
+                    <div class="name-label">✏️ اسم بطلك:</div>
+                    <input type="text"
+                           id="heroNameInput"
+                           class="name-input"
+                           placeholder="اكتب اسمك هنا..."
+                           maxlength="20">
+                </div>
+
+                <button class="btn-main"
+                        style="width:100%; max-width:none;"
+                        onclick="finishCreation()">
+                    حفظ البطل 🎯
+                </button>
+            </div>
+        </section>
+    </main>
+    <script src="js/characters.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let selectedCharId = localStorage.getItem('charId') || 'hero_boy';
+
+        function buildCharsGrid() {
+            const grid = document.getElementById('charsGrid');
+            grid.innerHTML = '';
+
+            CHARACTERS.forEach(char => {
+                const thumb = document.createElement('div');
+                thumb.className = 'char-thumb' + (char.id === selectedCharId ? ' selected' : '');
+                thumb.innerHTML = `
+                    ${char.svg}
+                    <span class="char-thumb-name">${char.name}</span>
+                `;
+                thumb.onclick = () => selectCharacter(char.id, thumb);
+                grid.appendChild(thumb);
+            });
+
+            updatePreview();
+        }
+
+        function selectCharacter(charId, el) {
+            selectedCharId = charId;
+            localStorage.setItem('charId', charId);
+
+            document.querySelectorAll('.char-thumb').forEach(t => t.classList.remove('selected'));
+            el.classList.add('selected');
+
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const char = getCharacterById(selectedCharId);
+            const frame = document.getElementById('previewFrame');
+
+            // Animate in
+            frame.innerHTML = '';
+            const svgWrapper = document.createElement('div');
+            svgWrapper.className = 'char-appear';
+            svgWrapper.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;';
+            svgWrapper.innerHTML = char.svg;
+            frame.appendChild(svgWrapper);
+
+            // Update background color
+            frame.style.background = char.bg;
+            frame.style.borderColor = char.color;
+
+            document.getElementById('previewCharName').textContent = char.name;
+            document.getElementById('previewCharName').style.color = char.color;
+        }
+
+        function finishCreation() {
+            const nameInput = document.getElementById('heroNameInput');
+            const name = nameInput.value.trim() || 'البطل';
+            localStorage.setItem('heroName', name);
+            localStorage.setItem('charId', selectedCharId);
+            // Also save hero emoji for backwards compatibility
+            localStorage.setItem('heroEmoji', selectedCharId);
+            gameState.hero.name = name;
+            gameState.hero.emoji = selectedCharId;
+            window.location.href = 'dashboard.html';
+        }
+
+        // Initialize
+        buildCharsGrid();
+    </script>
+</body>
+</html>

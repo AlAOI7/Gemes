@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SUGARY HERO - بطل السكري | الإصدار الكامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            font-family: 'Segoe UI', 'Cairo', 'Tahoma', sans-serif;
+        }
+        :root {
+            --primary: #ff7b2c;
+            --primary-dark: #e05a1a;
+            --secondary: #3b3b98;
+            --accent: #2ed573;
+            --danger: #ff4757;
+            --warning: #ffa502;
+            --info: #1e90ff;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+        }
+        body {
+            background: linear-gradient(145deg, #74b9ff 0%, #a29bfe 100%);
+            min-height: 100vh;
+            padding-bottom: 85px;
+        }
+        /* شعار ضخم */
+        .game-header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            padding: 18px 12px;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .logo-big {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 5px 5px 0 var(--primary-dark);
+            letter-spacing: 2px;
+        }
+        .logo-small {
+            font-size: 14px;
+            background: #f9ca24;
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 40px;
+            color: #2f3542;
+            font-weight: bold;
+        }
+        .screen {
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(18px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 40px;
+            margin: 16px;
+            padding: 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+        }
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 0 var(--primary-dark);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--primary-dark);
+        }
+        .btn-success {
+            background: var(--accent);
+            color: #1e272e;
+            box-shadow: 0 5px 0 #1b9e5a;
+        }
+        .customizer-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .option-group {
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 14px;
+        }
+        .group-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+        .swatch-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .color-swatch {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.15s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        .color-swatch.active {
+            border-color: #ff4757;
+            transform: scale(1.1);
+        }
+        .style-chip {
+            background: #e2e8f0;
+            border-radius: 60px;
+            padding: 8px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .style-chip.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .task-item {
+            background: white;
+            border-radius: 28px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .task-item.completed {
+            background: #d4f1e0;
+            opacity: 0.85;
+        }
+        .task-icon {
+            width: 54px;
+            height: 54px;
+            background: #eef2f6;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        .monster-battle-card {
+            background: linear-gradient(145deg, #2c3e50, #1a252f);
+            border-radius: 40px;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        .battle-btn {
+            background: #f53b57;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 6px;
+            font-size: 14px;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            display: flex;
+            gap: 12px;
+            padding: 8px 20px;
+            border-radius: 60px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+        .nav-btn.active {
+            background: var(--primary);
+        }
+        .pixel-canvas {
+            background: #eef2fa;
+            border-radius: 28px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .notification {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2f3542;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            z-index: 1200;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            font-weight: bold;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 48px;
+            max-width: 90%;
+            width: 380px;
+            padding: 28px;
+            text-align: center;
+        }
+        .xp-bar-bg {
+            background: #dfe6e9;
+            border-radius: 20px;
+            height: 16px;
+            overflow: hidden;
+        }
+        .xp-fill {
+            background: var(--accent);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .pin-input {
+            width: 55px;
+            height: 65px;
+            text-align: center;
+            font-size: 32px;
+            border-radius: 20px;
+            border: 2px solid #ccc;
+        }
+        @media(max-width:550px){
+            .logo-big{ font-size: 24px; }
+            .btn{ padding: 8px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-header">
+    <div class="logo-big">🍬 SUGARY HERO 🦸‍♂️</div>
+    <div class="logo-small">💉 بطل السكري | حول صحتك إلى مغامرة</div>
+</div>
+
+<!-- شاشة الترحيب -->
+<div id="welcomeScreen" class="screen active">
+    <div class="card" style="text-align:center">
+        <div style="font-size:90px">🩸⚔️🦸</div>
+        <h2>مرحباً أيها البطل!</h2>
+        <p style="margin:12px 0">ساعد شخصيتك في التغلب على وحوش السكر المرتفع والمنخفض،<br>وأكمل المهام اليومية لتصبح أقوى.</p>
+        <canvas id="welcomeHeroCanvas" width="160" height="200" class="pixel-canvas" style="margin:15px auto"></canvas>
+        <button class="btn btn-primary" onclick="showCreatorScreen()">✨ اصنع بطلك الآن</button>
+        <div style="margin-top:24px; background:#ffefcf; border-radius:28px; padding:12px">
+            <span>🔐 للوالدين: الرقم السري <strong style="font-size:18px;">1234</strong></span>
+        </div>
+        <button class="btn" style="background:#c0392b; color:white; margin-top:14px" onclick="resetFullGame()">🔄 إعادة ضبط اللعبة بالكامل</button>
+    </div>
+</div>
+
+<!-- شاشة تصميم البطل المتكاملة -->
+<div id="creatorScreen" class="screen">
+    <div class="card">
+        <h3 style="text-align:center">🎨 صمم شخصيتك الخارقة</h3>
+        <canvas id="creatorCanvas" width="220" height="280" class="pixel-canvas"></canvas>
+        <div class="customizer-panel">
+            <div class="option-group"><div class="group-title">👫 الجنس</div><div class="swatch-grid" id="genderGroup"></div></div>
+            <div class="option-group"><div class="group-title">🎨 لون البشرة</div><div class="swatch-grid" id="skinGroup"></div></div>
+            <div class="option-group"><div class="group-title">💇 لون الشعر</div><div class="swatch-grid" id="hairGroup"></div></div>
+            <div class="option-group"><div class="group-title">👁️ شكل العيون</div><div class="swatch-grid" id="eyesGroup"></div></div>
+            <div class="option-group"><div class="group-title">🧥 الزي (رجل إطفاء/شرطي/بطل خارق)</div><div class="swatch-grid" id="outfitGroup"></div></div>
+            <div class="option-group"><div class="group-title">🧢 القبعة / الإكسسوار</div><div class="swatch-grid" id="hatGroup"></div></div>
+            <input type="text" id="heroNameCreator" placeholder="اسم البطل" class="btn" style="width:100%; text-align:center; background:#ecf0f1">
+            <button class="btn btn-success" onclick="finalizeHero()">🚀 ابدأ المغامرة الآن</button>
+        </div>
+    </div>
+</div>
+
+<!-- لوحة التحكم الرئيسية -->
+<div id="dashboardScreen" class="screen">
+    <div class="card" style="text-align:center">
+        <canvas id="heroDashboardCanvas" width="110" height="140" class="pixel-canvas"></canvas>
+        <h3 id="heroNameDisplay">البطل</h3>
+        <div><span id="heroLevelSpan">مستوى 1</span> | ⭐ <span id="pointsSpan">0</span> | 🔥 <span id="streakSpan">0</span></div>
+        <div class="xp-bar-bg"><div class="xp-fill" id="xpFillBar"></div></div>
+    </div>
+    <div class="card">
+        <h3>🩸 تسجيل قراءة السكر</h3>
+        <div style="display:flex; gap:12px"><input type="number" id="sugarValueInput" placeholder="mg/dl" class="btn" style="flex:1"><button class="btn btn-primary" onclick="recordBloodSugar()">تسجيل</button></div>
+        <div id="sugarFeedback" style="margin-top:10px; font-weight:bold"></div>
+    </div>
+    <div id="monsterBattleCard" class="monster-battle-card" style="display:none">
+        <h3 id="monsterNameText">👾 وحش السكر</h3>
+        <canvas id="monsterCanvasDraw" width="140" height="140" class="pixel-canvas"></canvas>
+        <div>❤️ <span id="monsterHpSpan">100</span>%</div>
+        <div id="battleActionsPanel"></div>
+    </div>
+    <div class="card"><h3>📋 المهام اليومية (6 مهام) <span id="tasksCountDone">0</span>/6</h3><div id="tasksListContainer"></div></div>
+    <div class="card"><h3>🎯 التحديات (يومية وأسبوعية)</h3><div style="display:flex; gap:10px; margin-bottom:12px"><button class="btn" id="dailyChallBtn" onclick="showChallengesTab('daily')">اليومية</button><button class="btn" id="weeklyChallBtn" onclick="showChallengesTab('weekly')">الأسبوعية</button></div><div id="challengesDisplay"></div></div>
+    <div class="card"><h3>📖 قصص تعليمية (9 قصص)</h3><div id="storiesPreviewGrid" style="display:flex; flex-wrap:wrap; gap:12px"></div></div>
+</div>
+
+<!-- شاشة الوالدين المحمية -->
+<div id="parentScreen" class="screen">
+    <div class="card" id="parentLoginBox">
+        <h3>🔐 زاوية الوالدين - إدارة متقدمة</h3>
+        <p>أدخل الرقم السري المكون من 4 أرقام</p>
+        <div style="display:flex; gap:15px; justify-content:center; margin:20px 0">
+            <input type="password" maxlength="1" class="pin-input" id="pin1"> <input type="password" maxlength="1" class="pin-input" id="pin2">
+            <input type="password" maxlength="1" class="pin-input" id="pin3"> <input type="password" maxlength="1" class="pin-input" id="pin4">
+        </div>
+        <button class="btn btn-primary" onclick="verifyParentPin()">دخول إلى لوحة التحكم</button>
+        <div id="pinErrorMessage" style="color:red; margin-top:12px"></div>
+    </div>
+    <div id="parentDashboardPanel" style="display:none">
+        <div class="card"><h3>📊 نظرة عامة وتحليلات</h3><div id="parentStatsSummary" style="display:flex; justify-content:space-around; flex-wrap:wrap"></div></div>
+        <div class="card"><h3>📈 رسم بياني لقراءات السكر (آخر 15)</h3><canvas id="sugarLineChart" width="350" height="180" style="width:100%; height:180px; background:white; border-radius:24px; padding:6px"></canvas></div>
+        <div class="card"><h3>📋 سجل القراءات التفصيلي</h3><div id="readingsHistoryTable"></div></div>
+        <div class="card"><h3>🔔 تنبيهات صحية فورية</h3><div id="alertsParentList"></div></div>
+        <div class="card"><h3>💡 نصائح ذكية للوالدين</h3><p>🥗 شجع طفلك على تسجيل السكر يومياً – 🏃 30 دقيقة رياضة تحسن الحساسية للأنسولين – 🍎 وجبات صغيرة متوازنة – 💉 الالتزام بالأنسولين في الموعد المحدد يمنع التقلبات.</p></div>
+        <button class="btn" style="background:#c0392b; color:white" onclick="logoutParentPanel()">🚪 تسجيل الخروج</button>
+    </div>
+</div>
+
+<!-- شاشة جميع القصص -->
+<div id="storiesScreen" class="screen">
+    <div class="card"><h3>📚 المكتبة الكاملة للقصص التوعوية</h3><div id="fullStoriesLibrary"></div></div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+    <button class="nav-btn" onclick="navigateTo('dashboardScreen')">🏠 الرئيسية</button>
+    <button class="nav-btn" onclick="navigateTo('parentScreen')">👪 الوالدين</button>
+    <button class="nav-btn" onclick="navigateTo('storiesScreen')">📖 القصص</button>
+    <button class="nav-btn" onclick="showCreatorScreen()">🎨 البطل</button>
+</nav>
+
+<div id="toastNotification" class="notification"></div>
+<div id="storyDetailModal" class="modal"><div class="modal-content"><h3 id="storyModalTitle"></h3><p id="storyModalContent"></p><button class="btn btn-primary" onclick="closeStoryModal()">إغلاق</button></div></div>
+<div id="rewardModalGlobal" class="modal"><div class="modal-content"><h2>🏆</h2><p id="rewardTextModal"></p><button class="btn btn-primary" onclick="closeRewardModal()">رائع!</button></div></div>
+
+<script>
+    // ======================= الحالة الكاملة للعبة =======================
+    let gameState = {
+        hero: { name: "البطل", gender: "boy", skinColor: "#f5cba0", hairColor: "#5c3b1f", eyesType: "normal", outfit: "normal", hat: "none", level: 1, xp: 0, xpToNext: 100, totalPoints: 0, streak: 0, tasksCompletedCount: 0 },
+        sugarReadings: [],   // {value, timestamp}
+        tasks: [],
+        dailyProgress: { tasksCompletedToday: 0, sugarReadingsToday: 0, waterIntakeDone: false },
+        weeklyProgress: { weeklyStreak: 0, pointsEarned: 0, storiesReadCount: 0 },
+        currentMonster: null,
+        readStoriesIds: [],
+        lastDate: null
+    };
+
+    // 6 مهام ثابتة
+    const TASKS_DB = [
+        { id: "task_sugar", icon: "🩸", title: "قياس مستوى السكر", xp: 20 },
+        { id: "task_insulin", icon: "💉", title: "أخذ جرعة الأنسولين", xp: 25 },
+        { id: "task_water", icon: "💧", title: "شرب الماء (6 أكواب)", xp: 10 },
+        { id: "task_meal", icon: "🥗", title: "وجبة صحية", xp: 15 },
+        { id: "task_exercise", icon: "🏃", title: "ممارسة الرياضة 30 دقيقة", xp: 20 },
+        { id: "task_sleep", icon: "😴", title: "نوم كافي 8 ساعات", xp: 15 }
+    ];
+
+    const STORIES_ARRAY = [
+        { id: 1, title: "قصة بطل السكري الأول", content: "كان أحمد يخاف من الإبر، لكنه تعلم أن الأنسولين صديقه الذي يمنحه الطاقة لمواصلة اللعب." },
+        { id: 2, title: "وحش الارتفاع", content: "عندما ارتفع السكر ظهر وحش ناري، استخدم الأنسولين والماء وانتصر." },
+        { id: 3, title: "وحش الانخفاض", content: "شعر سامي بالدوار، تناول عصيراً سريعاً وهزم الوحش الجليدي." },
+        { id: 4, title: "سر الوجبة المتوازنة", content: "تعلم كيف أن الخضروات والبروتين يحافظان على استقرار السكر." },
+        { id: 5, title: "الرياضة قوة خارقة", content: "الرياضة تجعل الأنسولين يعمل بشكل أفضل وتقوي العضلات." },
+        { id: 6, title: "الأنسولين السحري", content: "قصة ملهمة عن الالتزام بالجرعات وتحويل الخوف إلى عادة يومية." },
+        { id: 7, title: "النوم العميق والأحلام", content: "النوم الكافي يساعد الجسم على تنظيم السكر وتحسين المزاج." },
+        { id: 8, title: "صديق المدرسة", content: "كيف تشرح لزملائك عن السكري بثقة وفخر." },
+        { id: 9, title: "عائلة البطل", content: "الدعم العائلي هو السلاح السري للتعايش مع السكري." }
+    ];
+
+    // ================= دوال الحفظ والتحميل =================
+    function saveGameToLocal() { localStorage.setItem("SugaryHero_Ultimate", JSON.stringify(gameState)); }
+    function loadGameFromLocal() {
+        let data = localStorage.getItem("SugaryHero_Ultimate");
+        if(data) {
+            let parsed = JSON.parse(data);
+            gameState = { ...gameState, ...parsed, hero: { ...gameState.hero, ...parsed.hero } };
+            if(!gameState.tasks) gameState.tasks = [];
+            if(!gameState.readStoriesIds) gameState.readStoriesIds = [];
+            if(!gameState.dailyProgress) gameState.dailyProgress = { tasksCompletedToday:0, sugarReadingsToday:0, waterIntakeDone:false };
+            if(!gameState.weeklyProgress) gameState.weeklyProgress = { weeklyStreak:0, pointsEarned:0, storiesReadCount:0 };
+        }
+        // تهيئة يومية
+        let todayStr = new Date().toDateString();
+        if(gameState.lastDate !== todayStr) {
+            gameState.tasks = TASKS_DB.map(t => ({ ...t, completed: false }));
+            gameState.dailyProgress = { tasksCompletedToday: 0, sugarReadingsToday: 0, waterIntakeDone: false };
+            gameState.lastDate = todayStr;
+        }
+        if(!gameState.tasks.length) gameState.tasks = TASKS_DB.map(t => ({ ...t, completed: false }));
+        if(!gameState.sugarReadings) gameState.sugarReadings = [];
+        updateAllUI();
+    }
+
+    // ================= تحديث الواجهة الرئيسية =================
+    function updateAllUI() {
+        document.getElementById("heroNameDisplay").innerText = gameState.hero.name;
+        document.getElementById("pointsSpan").innerText = gameState.hero.totalPoints;
+        document.getElementById("streakSpan").innerText = gameState.hero.streak;
+        document.getElementById("heroLevelSpan").innerText = `مستوى ${gameState.hero.level}`;
+        let xpPercent = (gameState.hero.xp / gameState.hero.xpToNext) * 100;
+        document.getElementById("xpFillBar").style.width = xpPercent + "%";
+        let doneCount = gameState.tasks.filter(t => t.completed).length;
+        document.getElementById("tasksCountDone").innerText = doneCount;
+        renderTasksList();
+        renderChallengesUI();
+        renderStoriesPreview();
+        drawHeroOnCanvas(document.getElementById("heroDashboardCanvas"), 110, 140, gameState.hero);
+        if(gameState.currentMonster) showMonsterBattle(); else document.getElementById("monsterBattleCard").style.display = "none";
+        saveGameToLocal();
+    }
+
+    function renderTasksList() {
+        let container = document.getElementById("tasksListContainer");
+        if(!container) return;
+        container.innerHTML = gameState.tasks.map(t => `<div class="task-item ${t.completed ? 'completed' : ''}" onclick="toggleTaskCompletion('${t.id}')">
+            <div class="task-icon">${t.icon}</div><div style="flex:1"><strong>${t.title}</strong><br>+${t.xp} XP</div><div>${t.completed ? '✅' : '⬜'}</div></div>`).join('');
+    }
+    window.toggleTaskCompletion = function(taskId) {
+        let task = gameState.tasks.find(t => t.id === taskId);
+        if(task.completed) return;
+        task.completed = true;
+        addXP(task.xp);
+        gameState.hero.tasksCompletedCount++;
+        gameState.dailyProgress.tasksCompletedToday++;
+        if(task.id === "task_water") gameState.dailyProgress.waterIntakeDone = true;
+        updateAllUI();
+        checkChallengesAndRewards();
+    };
+    function addXP(amount) {
+        gameState.hero.xp += amount;
+        gameState.hero.totalPoints += amount;
+        gameState.weeklyProgress.pointsEarned += amount;
+        while(gameState.hero.xp >= gameState.hero.xpToNext) {
+            gameState.hero.level++;
+            gameState.hero.xp -= gameState.hero.xpToNext;
+            gameState.hero.xpToNext = Math.floor(gameState.hero.xpToNext * 1.25);
+            showToast(`🎉 رفع المستوى! الآن أنت مستوى ${gameState.hero.level}`);
+        }
+    }
+    window.recordBloodSugar = function() {
+        let val = parseInt(document.getElementById("sugarValueInput").value);
+        if(isNaN(val) || val < 30 || val > 500) { showToast("⚠️ أدخل قيمة بين 30 و 500 mg/dl"); return; }
+        let now = new Date();
+        let timeStr = now.toLocaleTimeString('ar-EG');
+        gameState.sugarReadings.unshift({ value: val, time: timeStr, fullDate: now.toString() });
+        if(gameState.sugarReadings.length > 30) gameState.sugarReadings.pop();
+        addXP(8);
+        gameState.dailyProgress.sugarReadingsToday++;
+        let feedback = (val >= 70 && val <= 180) ? "طبيعي ✅" : (val > 180 ? "مرتفع 🔺 - وحش الارتفاع!" : "منخفض 🔻 - وحش الانخفاض!");
+        document.getElementById("sugarFeedback").innerHTML = `🩸 ${val} mg/dl - ${feedback}`;
+        // ظهور الوحش
+        if((val > 200 || val < 60) && !gameState.currentMonster) {
+            let type = val > 200 ? "high" : "low";
+            gameState.currentMonster = { type: type, hp: 100, maxHp: 100, name: type === "high" ? "🔥 وحش السكر المرتفع" : "❄️ وحش السكر المنخفض" };
+            updateAllUI();
+        } else if(val >= 70 && val <= 180 && gameState.currentMonster) {
+            showToast("السكر طبيعي، لكن الوحش لم يهزم بعد! استخدم العلاج.");
+        }
+        saveGameToLocal();
+        updateAllUI();
+        checkChallengesAndRewards();
+    };
+    function showMonsterBattle() {
+        let card = document.getElementById("monsterBattleCard");
+        card.style.display = "block";
+        document.getElementById("monsterNameText").innerHTML = gameState.currentMonster.name;
+        document.getElementById("monsterHpSpan").innerText = gameState.currentMonster.hp;
+        let btnsDiv = document.getElementById("battleActionsPanel");
+        let actions = (gameState.currentMonster.type === "high") ? ["💉 أنسولين", "💧 ماء", "🚶 مشي"] : ["🍎 وجبة سريعة", "💧 ماء", "😴 راحة"];
+        btnsDiv.innerHTML = actions.map(act => `<button class="battle-btn" onclick="performBattle('${act}')">${act}</button>`).join('');
+        drawMonsterOnCanvas();
+    }
+    window.performBattle = function(action) {
+        let monster = gameState.currentMonster;
+        if(!monster) return;
+        let damage = 0;
+        if(monster.type === "high" && action.includes("أنسولين")) damage = 45;
+        else if(monster.type === "high" && action.includes("ماء")) damage = 28;
+        else if(monster.type === "high") damage = 15;
+        else if(monster.type === "low" && action.includes("وجبة")) damage = 48;
+        else if(monster.type === "low" && action.includes("ماء")) damage = 20;
+        else damage = 12;
+        monster.hp = Math.max(0, monster.hp - damage);
+        document.getElementById("monsterHpSpan").innerText = monster.hp;
+        showToast(`${action} تسبب ${damage} ضرر!`);
+        if(monster.hp <= 0) {
+            gameState.currentMonster = null;
+            addXP(45);
+            showToast(`🎉 هزمت الوحش! حصلت على 45 نقطة إضافية`);
+            document.getElementById("monsterBattleCard").style.display = "none";
+        } else {
+            drawMonsterOnCanvas();
+        }
+        saveGameToLocal();
+        updateAllUI();
+    };
+    function drawMonsterOnCanvas() {
+        let c = document.getElementById("monsterCanvasDraw").getContext("2d");
+        c.fillStyle = gameState.currentMonster.type === "high" ? "#e74c3c" : "#3498db";
+        c.fillRect(20,20,100,100);
+        c.fillStyle = "white";
+        c.fillRect(50,55,12,12); c.fillRect(78,55,12,12);
+        c.fillStyle = "#2d3436";
+        c.fillRect(58,78,25,8);
+    }
+    function checkChallengesAndRewards() {
+        let daily = gameState.dailyProgress;
+        if(daily.tasksCompletedToday >= 6 && !window.dailyAllTasks) { window.dailyAllTasks=true; addXP(60); showToast("🏆 تحدي اليومي: إنجاز كل المهام +60 نقطة"); }
+        if(daily.sugarReadingsToday >= 3 && !window.dailyThreeReadings) { window.dailyThreeReadings=true; addXP(35); showToast("📊 تحدٍ: 3 قراءات سكر +35 نقطة"); }
+        if(daily.waterIntakeDone && !window.dailyWaterBonus) { window.dailyWaterBonus=true; addXP(20); showToast("💧 شرب الماء +20 نقطة"); }
+        let weekly = gameState.weeklyProgress;
+        if(gameState.hero.streak >= 7 && !window.weeklyStreak7) { window.weeklyStreak7=true; addXP(120); showToast("⭐ تحدي أسبوعي: استمرارية 7 أيام +120 نقطة"); }
+        if(gameState.hero.totalPoints >= 500 && !window.weeklyPoints500) { window.weeklyPoints500=true; addXP(150); showToast("🎯 500 نقطة إجمالية +150 نقطة"); }
+        if(gameState.readStoriesIds.length >= 3 && !window.weeklyStories3) { window.weeklyStories3=true; addXP(50); showToast("📚 قراءة 3 قصص +50 نقطة"); }
+        renderChallengesUI();
+    }
+    function renderChallengesUI() {
+        let cont = document.getElementById("challengesDisplay");
+        cont.innerHTML = `<div style="background:#fff3e0; border-radius:28px; padding:12px">✅ اليومي: مهام ${gameState.dailyProgress.tasksCompletedToday}/6 | قراءات سكر ${gameState.dailyProgress.sugarReadingsToday}/3 | شرب ماء ${gameState.dailyProgress.waterIntakeDone ? "✅" : "❌"}<br>⭐ أسبوعي: الإستمرارية ${gameState.hero.streak}/7 | النقاط ${gameState.hero.totalPoints}/500 | قصص مقروءة ${gameState.readStoriesIds.length}/3</div>`;
+    }
+    function renderStoriesPreview() {
+        let grid = document.getElementById("storiesPreviewGrid");
+        if(grid) grid.innerHTML = STORIES_ARRAY.slice(0,4).map(s => `<div style="background:#f1c40f; border-radius:28px; padding:8px 12px; cursor:pointer" onclick="openFullStory(${s.id})">📘 ${s.title}</div>`).join('');
+        let fullLib = document.getElementById("fullStoriesLibrary");
+        if(fullLib) fullLib.innerHTML = STORIES_ARRAY.map(s => `<div style="background:white; margin:12px; padding:14px; border-radius:28px"><b>${s.title}</b><button class="btn btn-primary" style="margin-right:12px" onclick="openFullStory(${s.id})">اقرأ القصة</button></div>`).join('');
+    }
+    window.openFullStory = function(id) {
+        let story = STORIES_ARRAY.find(s => s.id === id);
+        if(!gameState.readStoriesIds.includes(id)) gameState.readStoriesIds.push(id);
+        document.getElementById("storyModalTitle").innerText = story.title;
+        document.getElementById("storyModalContent").innerHTML = story.content;
+        document.getElementById("storyDetailModal").classList.add("active");
+        saveGameToLocal();
+        checkChallengesAndRewards();
+        updateAllUI();
+    };
+    function closeStoryModal() { document.getElementById("storyDetailModal").classList.remove("active"); }
+    function closeRewardModal() { document.getElementById("rewardModalGlobal").classList.remove("active"); }
+    function showToast(msg) { let t = document.getElementById("toastNotification"); t.innerText = msg; t.style.opacity = "1"; setTimeout(()=> t.style.opacity = "0", 2300); }
+
+    // رسم البطل بالبكسل (نسخة متطورة)
+    function drawHeroOnCanvas(canvas, w, h, hero) {
+        if(!canvas) return;
+        let ctx = canvas.getContext("2d");
+        ctx.clearRect(0,0,w,h);
+        let cx = w/2, cy = 40;
+        // الملابس حسب المهنة
+        if(hero.outfit === "firefighter") ctx.fillStyle = "#e63946";
+        else if(hero.outfit === "police") ctx.fillStyle = "#2c6e9e";
+        else if(hero.outfit === "superhero") ctx.fillStyle = "#8e44ad";
+        else ctx.fillStyle = "#3498db";
+        ctx.fillRect(cx-24, cy+18, 48, 54);
+        // الرأس
+        ctx.fillStyle = hero.skinColor;
+        ctx.beginPath(); ctx.ellipse(cx, cy-6, 22, 24, 0, 0, Math.PI*2); ctx.fill();
+        // الشعر
+        ctx.fillStyle = hero.hairColor;
+        if(hero.gender === "girl") ctx.fillRect(cx-19, cy-26, 38, 18);
+        else ctx.fillRect(cx-22, cy-28, 44, 22);
+        if(hero.gender === "girl") { ctx.fillStyle = "#ff69b4"; ctx.fillRect(cx+5, cy-20, 8, 8); }
+        // العيون
+        ctx.fillStyle = "#2c3e50";
+        if(hero.eyesType === "normal") { ctx.fillRect(cx-12, cy-6, 7, 6); ctx.fillRect(cx+5, cy-6, 7, 6); }
+        else if(hero.eyesType === "happy") { ctx.fillRect(cx-13, cy-4, 9, 4); ctx.fillRect(cx+4, cy-4, 9, 4); }
+        else { ctx.fillRect(cx-14, cy-8, 7, 5); ctx.fillRect(cx+7, cy-8, 7, 5); }
+        // القبعة
+        if(hero.hat === "cap") { ctx.fillStyle = "#e67e22"; ctx.fillRect(cx-22, cy-34, 44, 12); }
+        if(hero.hat === "crown") { ctx.fillStyle = "#f1c40f"; ctx.fillRect(cx-12, cy-42, 24, 12); }
+        if(hero.hat === "helmet") { ctx.fillStyle = "#95a5a6"; ctx.fillRect(cx-21, cy-36, 42, 14); }
+    }
+
+    // شاشة المصمم
+    function showCreatorScreen() {
+        navigateTo("creatorScreen");
+        let canvas = document.getElementById("creatorCanvas");
+        drawHeroOnCanvas(canvas, 220, 280, gameState.hero);
+        // بناء الأزرار
+        const genders = [{value:"boy",label:"🧒 ولد"},{value:"girl",label:"👧 بنت"}];
+        document.getElementById("genderGroup").innerHTML = genders.map(g=>`<div class="style-chip ${gameState.hero.gender===g.value?'active':''}" onclick="updateHeroProp('gender','${g.value}'); refreshCreatorCanvas()">${g.label}</div>`).join('');
+        const skinColors = ["#f5cba0","#e8b88a","#d49c6c","#b97f51","#8d5524"];
+        document.getElementById("skinGroup").innerHTML = skinColors.map(c=>`<div class="color-swatch ${gameState.hero.skinColor===c?'active':''}" style="background:${c}" onclick="updateHeroProp('skinColor','${c}'); refreshCreatorCanvas()"></div>`).join('');
+        const hairColors = ["#5c3b1f","#2c1a0c","#f4c542","#1e1e2f","#a53f2b"];
+        document.getElementById("hairGroup").innerHTML = hairColors.map(c=>`<div class="color-swatch ${gameState.hero.hairColor===c?'active':''}" style="background:${c}" onclick="updateHeroProp('hairColor','${c}'); refreshCreatorCanvas()"></div>`).join('');
+        const eyesList = ["normal","happy","cool"];
+        document.getElementById("eyesGroup").innerHTML = eyesList.map(e=>`<div class="style-chip ${gameState.hero.eyesType===e?'active':''}" onclick="updateHeroProp('eyesType','${e}'); refreshCreatorCanvas()">${e==='normal'?'😊 عادي':(e==='happy'?'😍 فرحان':'😎 كول')}</div>`).join('');
+        const outfits = ["normal","firefighter","police","superhero"];
+        document.getElementById("outfitGroup").innerHTML = outfits.map(o=>`<div class="style-chip ${gameState.hero.outfit===o?'active':''}" onclick="updateHeroProp('outfit','${o}'); refreshCreatorCanvas()">${o==='normal'?'عادي':(o==='firefighter'?'👨‍🚒 إطفاء':(o==='police'?'👮 شرطي':'🦸 بطل خارق'))}</div>`).join('');
+        const hats = ["none","cap","crown","helmet"];
+        document.getElementById("hatGroup").innerHTML = hats.map(h=>`<div class="style-chip ${gameState.hero.hat===h?'active':''}" onclick="updateHeroProp('hat','${h}'); refreshCreatorCanvas()">${h==='none'?'بدون':(h==='cap'?'🧢 كاب':(h==='crown'?'👑 تاج':'⛑️ خوذة'))}</div>`).join('');
+    }
+    window.updateHeroProp = function(prop, val) { gameState.hero[prop] = val; refreshCreatorCanvas(); };
+    function refreshCreatorCanvas() { drawHeroOnCanvas(document.getElementById("creatorCanvas"), 220, 280, gameState.hero); }
+    window.finalizeHero = function() {
+        let nameInput = document.getElementById("heroNameCreator").value.trim();
+        if(nameInput) gameState.hero.name = nameInput;
+        saveGameToLocal();
+        navigateTo("dashboardScreen");
+        updateAllUI();
+        showToast(`مرحباً ${gameState.hero.name} ، أنت الآن بطل السكري!`);
+    };
+
+    // لوحة الوالدين المتكاملة
+    window.verifyParentPin = function() {
+        let pin = ""; for(let i=1;i<=4;i++) pin += document.getElementById(`pin${i}`).value;
+        if(pin === "1234") {
+            document.getElementById("parentLoginBox").style.display = "none";
+            document.getElementById("parentDashboardPanel").style.display = "block";
+            refreshParentAnalytics();
+        } else { document.getElementById("pinErrorMessage").innerText = "رمز خاطئ! الرمز الصحيح 1234"; }
+    };
+    function refreshParentAnalytics() {
+        let readings = gameState.sugarReadings;
+        let todayCount = readings.length;
+        let avg = readings.length ? (readings.reduce((a,b)=>a+b.value,0)/readings.length).toFixed(0) : 0;
+        let inRange = readings.filter(r=>r.value>=70 && r.value<=180).length;
+        document.getElementById("parentStatsSummary").innerHTML = `<div>🩸 قراءات اليوم: ${todayCount}</div><div>📊 المتوسط: ${avg}</div><div>✅ في المدى: ${inRange}</div>`;
+        let tableHtml = `<table style="width:100%; border-collapse:collapse; direction:rtl"><tr><th>الوقت</th><th>القراءة</th></tr>${readings.slice(0,15).map(r=>`<tr><td>${r.time}</td><td>${r.value}</td></tr>`).join('')}</table>`;
+        document.getElementById("readingsHistoryTable").innerHTML = tableHtml;
+        let alertsHtml = readings.filter(r=>r.value>200 || r.value<60).slice(0,8).map(r=>`<div style="background:#ffe6e6; margin:6px; padding:8px; border-radius:20px">⚠️ ${r.value} mg/dl - ${r.time}</div>`).join('');
+        document.getElementById("alertsParentList").innerHTML = alertsHtml || "✅ لا توجد تنبيهات خطيرة";
+        drawLineChart();
+    }
+    function drawLineChart() {
+        let canvas = document.getElementById("sugarLineChart");
+        if(!canvas) return;
+        let ctx = canvas.getContext("2d");
+        let data = gameState.sugarReadings.slice(0,15).reverse();
+        canvas.width = canvas.clientWidth; canvas.height = 180;
+        ctx.clearRect(0,0,canvas.width,180);
+        if(data.length<2) return;
+        let step = canvas.width/(data.length-1);
+        ctx.beginPath();
+        for(let i=0;i<data.length;i++) {
+            let x = i*step;
+            let y = 160 - (data[i].value/500)*150;
+            if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            ctx.fillStyle = data[i].value>200?"red":(data[i].value<60?"orange":"green");
+            ctx.fillRect(x-4,y-4,8,8);
+        }
+        ctx.stroke();
+    }
+    function logoutParentPanel() {
+        document.getElementById("parentDashboardPanel").style.display = "none";
+        document.getElementById("parentLoginBox").style.display = "block";
+        for(let i=1;i<=4;i++) document.getElementById(`pin${i}`).value = "";
+        document.getElementById("pinErrorMessage").innerText = "";
+    }
+    window.navigateTo = function(screenId) {
+        document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+        document.getElementById(screenId).classList.add("active");
+        if(screenId === "parentScreen") refreshParentAnalytics();
+        if(screenId === "dashboardScreen") updateAllUI();
+        if(screenId === "storiesScreen") renderStoriesPreview();
+    };
+    window.resetFullGame = function() { if(confirm("هل أنت متأكد؟ سيتم حذف كل التقدم")) { localStorage.removeItem("SugaryHero_Ultimate"); location.reload(); } };
+    window.onload = () => { loadGameFromLocal(); drawHeroOnCanvas(document.getElementById("welcomeHeroCanvas"), 160, 200, gameState.hero); };
+    window.showChallengesTab = function(tab){ renderChallengesUI(); };
+</script>
+</body>
+</html>

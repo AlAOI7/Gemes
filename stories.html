@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصص الأبطال - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <div class="game-header">
+        <div class="game-logo-small">SUGARY HERO 🩸</div>
+    </div>
+    <main class="main-content">
+        <section id="storiesScreen" class="screen active">
+            <h2 class="page-title">📚 قصص الأبطال</h2>
+
+            <!-- قائمة القصص -->
+            <div id="storiesList">
+                <div class="story-card" onclick="openStory(0)">
+                    <span class="story-icon">📖</span>
+                    <div class="story-info">
+                        <h4>البطل الصغير والمدرسة</h4>
+                        <p>تعلم كيف تشرح السكري لأصدقائك بثقة</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(1)">
+                    <span class="story-icon">🚀</span>
+                    <div class="story-info">
+                        <h4>مغامرة في مدينة الأنسولين</h4>
+                        <p>رحلة ممتعة داخل جسم الإنسان</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(2)">
+                    <span class="story-icon">🏆</span>
+                    <div class="story-info">
+                        <h4>البطولة الكبرى</h4>
+                        <p>طفل يفوز في المسابقة الرياضية رغم السكري</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(3)">
+                    <span class="story-icon">🌙</span>
+                    <div class="story-info">
+                        <h4>ليلة المخيم</h4>
+                        <p>كيف تتعامل مع السكري في الرحلات</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(4)">
+                    <span class="story-icon">🍰</span>
+                    <div class="story-info">
+                        <h4>حفلة عيد الميلاد</h4>
+                        <p>الاستمتاع بالحفلات مع إدارة السكري</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(5)">
+                    <span class="story-icon">⚽</span>
+                    <div class="story-info">
+                        <h4>نجم الملعب</h4>
+                        <p>لاعب كرة قدم شاب يتحدى السكري</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(6)">
+                    <span class="story-icon">🎨</span>
+                    <div class="story-info">
+                        <h4>الفنانة الصغيرة</h4>
+                        <p>بنت تعبر عن تجربتها بالرسم الجميل</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(7)">
+                    <span class="story-icon">🩺</span>
+                    <div class="story-info">
+                        <h4>صديقي الطبيب</h4>
+                        <p>تعرف على طاقم الرعاية الطبية</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(8)">
+                    <span class="story-icon">🌟</span>
+                    <div class="story-info">
+                        <h4>قوة الصداقة</h4>
+                        <p>أصدقاء يدعمون بعضهم في مواجهة السكري</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+                <div class="story-card" onclick="openStory(9)">
+                    <span class="story-icon">👑</span>
+                    <div class="story-info">
+                        <h4>البطل الحقيقي</h4>
+                        <p>كيف تصبح البطل الأقوى في رحلتك الصحية</p>
+                    </div>
+                    <span class="story-arrow">←</span>
+                </div>
+            </div>
+
+            <!-- عرض القصة -->
+            <div id="storyReader" class="hidden">
+                <button class="back-btn" onclick="closeStory()">← العودة للقصص</button>
+                <div class="story-reader-card">
+                    <div class="story-reader-icon" id="readerIcon">📖</div>
+                    <h2 class="story-reader-title" id="readerTitle"></h2>
+                    <div class="story-reader-text" id="readerText"></div>
+                    <div class="story-reader-moral" id="readerMoral"></div>
+                    <button class="btn-main" style="width:100%; max-width:none; margin-top:20px;" onclick="closeStory()">✅ انتهيت من القصة</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>التحديات</span>
+        </a>
+        <a href="sugar-input.html" class="nav-item">
+            <span class="nav-icon">🩸</span>
+            <span>القياس</span>
+        </a>
+        <a href="parent.html" class="nav-item">
+            <span class="nav-icon">👪</span>
+            <span>الوالدين</span>
+        </a>
+    </nav>
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal-content">
+            <div style="font-size: 80px; margin-bottom: 15px;" class="reward-emoji">🎁</div>
+            <h2 id="rewardTitle" style="color: var(--primary); margin-bottom: 10px;">رائع!</h2>
+            <p id="rewardText" style="margin-bottom: 20px;">لقد حصلت على مكافأة!</p>
+            <button class="btn-main" onclick="closeModal()">استلام</button>
+        </div>
+    </div>
+    <script src="js/characters.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const stories = [
+            {
+                icon: '📖',
+                title: 'البطل الصغير والمدرسة',
+                text: `كان أحمد طفلاً شجاعاً في الصف الرابع، لكنه كان خائفاً من أن يعرف زملاؤه أنه مريض بالسكري.
+
+في أحد الأيام، شعر بانخفاض في السكر أمام الجميع. بدلاً من الاختباء، أخبر معلمته بهدوء.
+
+قالت له المعلمة بعد أن تعافى: "أحمد، لقد كنت شجاعاً جداً اليوم."
+
+قرر أحمد أن يشرح لزملائه ما هو السكري. استمع الجميع باهتمام، وصار أصدقاؤه يساعدونه ويدعمونه.
+
+أصبح أحمد بطلاً حقيقياً في مدرسته، ليس رغم السكري، بل بسبب شجاعته في مواجهته! 💪`,
+                moral: '💡 الشجاعة هي أن تطلب المساعدة حين تحتاجها!'
+            },
+            {
+                icon: '🚀',
+                title: 'مغامرة في مدينة الأنسولين',
+                text: `تخيلي معي رحلة داخل جسم الإنسان! أنت بطل صغير بحجم خلية دم.
+
+عندما تأكل وجبة، يرتفع السكر في الدم كأمواج عملاقة. مهمتك؟ مساعدة الأنسولين على إيصال السكر للخلايا.
+
+الأنسولين يشبه المفاتيح السحرية، وخلايا الجسم هي الأبواب. كل باب يفتح، تدخل طاقة رائعة!
+
+في مرض السكري، أحياناً المفاتيح لا تكفي أو لا تعمل بشكل كافٍ. لهذا نحتاج لمساعدة إضافية.
+
+تذكر: جسمك جيش قوي، وأنت القائد الذي يساعده بالطعام الصحي والحركة! 🌟`,
+                moral: '💡 فهم جسمك يجعلك أقوى في إدارة صحتك!'
+            },
+            {
+                icon: '🏆',
+                title: 'البطولة الكبرى',
+                text: `سارة كانت تحلم بالفوز في سباق المدرسة. لكن قبل يوم البطولة، قال لها البعض: "هل يمكنك الجري وأنت مريضة بالسكري؟"
+
+ابتسمت سارة وقالت: "لنرَ!"
+
+في صباح السباق، قاست سكرها، تناولت وجبتها المناسبة، وأخذت معها عصيراً للطوارئ.
+
+انطلقت في السباق بكل قوتها. في منتصف الطريق شعرت ببطء ولكن لم تستسلم.
+
+عبرت خط النهاية في المركز الثالث. الجميع صفق لها، ليس فقط لأنها حصلت على ميدالية، بل لأنها أثبتت أن السكري لا يوقف الأحلام! 🥉`,
+                moral: '💡 السكري قد يضيف تحديات، لكنه لا يُلغي أحلامك!'
+            },
+            {
+                icon: '🌙',
+                title: 'ليلة المخيم',
+                text: `ذهب يوسف مع مجموعته في رحلة المخيم الصيفية. كان قلقاً كيف سيتعامل مع سكريه بعيداً عن الوالدين.
+
+وضع في حقيبته: جهاز القياس، الأنسولين في حقيبة خاصة، وجبات المساعدة الطارئة، وقائمة مكتوبة بكل ما يحتاج.
+
+في الليل، استيقظ وشعر بأعراض انخفاض السكر. بهدوء، أيقظ المرشد وأخبره.
+
+المرشد ساعده، وفي الصباح قال يوسف لنفسه: "لقد تعاملت مع هذا بنفسي! أنا فعلاً بطل!"
+
+عاد من المخيم بثقة أكبر بنفسه وبقدرته على الاعتناء بصحته. 🏕️`,
+                moral: '💡 التحضير الجيد يجعلك حراً في عيش مغامراتك!'
+            },
+            {
+                icon: '🍰',
+                title: 'حفلة عيد الميلاد',
+                text: `دُعيت ريم لحفلة عيد ميلاد صديقتها. كانت القاعة مليئة بالحلويات والكيك والعصائر.
+
+بدلاً من الحزن، كانت ريم مستعدة! قالت لوالدتها قبل الذهاب: "سأستمتع ولكن بذكاء."
+
+في الحفلة، اختارت قطعة صغيرة من الكيك وحسبت كمية الكربوهيدرات. رقصت وضحكت مع صديقاتها.
+
+قبل المغادرة، قاست سكرها. كانت القراءة ممتازة!
+
+قالت لصديقتها بفخر: "استمتعت مثلكم تماماً، وصحتي بخير أيضاً. هذا هو النجاح الحقيقي! 🎂"`,
+                moral: '💡 يمكنك الاستمتاع بكل مناسبة مع قليل من الذكاء والتخطيط!'
+            },
+            {
+                icon: '⚽',
+                title: 'نجم الملعب',
+                text: `كريم كان يحلم بأن يصبح لاعب كرة قدم محترفاً. لكن عندما اكتشف أنه مريض بالسكري، ظن أن حلمه انتهى.
+
+جاء المدرب وقال له: "كريم، هل تعلم أن عدداً من أعظم لاعبي كرة القدم في العالم لديهم السكري؟"
+
+بدأ كريم يتدرب بجد، مع الاهتمام بنظامه الغذائي وقياسات السكر قبل وبعد كل تدريب.
+
+في نهاية الموسم، سجل كريم أجمل هدف وفاز فريقه بالكأس.
+
+رفع الكأس عالياً وقال: "هذا للجميع الذين يظنون أن السكري يوقف الأحلام... لا يوقفها أبداً! ⚽"`,
+                moral: '💡 أشهر الرياضيين في العالم يعيشون مع السكري ويتفوقون!'
+            },
+            {
+                icon: '🎨',
+                title: 'الفنانة الصغيرة',
+                text: `نورة كانت تحب الرسم أكثر من أي شيء في العالم. عندما أُصيبت بالسكري، بدأت ترسم مشاعرها.
+
+رسمت وحوشاً تمثل ارتفاع السكر، وملائكة تمثل القراءات الطبيعية. رسمت يومها الأول في المستشفى وبسمة ممرضتها اللطيفة.
+
+اكتشف معلمها لوحاتها وأُعجب بها. نظّم معرضاً صغيراً في المدرسة.
+
+جاء الأطفال ونظروا إلى اللوحات. بعضهم قال: "لم أكن أعرف أن السكري صعب هكذا، سأدعم أصدقائي أكثر."
+
+أدركت نورة أن فنها صار أداة لتغيير العالم! 🎨`,
+                moral: '💡 مشاركة تجربتك تساعدك وتساعد الآخرين على الفهم!'
+            },
+            {
+                icon: '🩺',
+                title: 'صديقي الطبيب',
+                text: `كان ماجد خائفاً من الطبيب. كل زيارة للمستشفى كانت تجعله متوتراً جداً.
+
+ولكن الدكتور سعد كان طبيباً مختلفاً. في أول زيارة قال: "ماجد، أنا لست هنا لأعطيك حقناً، أنا هنا لأكون صديقك."
+
+بدأ الدكتور سعد يشرح لماجد كيف يعمل السكري بطريقة ممتعة، مستخدماً رسومات يفهمها.
+
+تدريجياً، أصبح ماجد يحب زيارات الطبيب. بل بدأ يسأل أسئلة ويفهم جسمه أكثر.
+
+قال ماجد لوالدته: "الطبيب ليس عدوي، هو من يساعدني على أن أكون بطلاً!" 🩺`,
+                moral: '💡 طاقمك الطبي هم حلفاؤك في رحلة الصحة!'
+            },
+            {
+                icon: '🌟',
+                title: 'قوة الصداقة',
+                text: `عندما علم أصدقاء سلمى أنها مريضة بالسكري، قرروا أن يتعلموا عنه.
+
+قرأوا معاً، وسألوا، وفهموا. في كل فسحة، كان أحدهم يسألها: "هل أنتِ بخير؟"
+
+في يوم ما، انخفض سكر سلمى بشكل مفاجئ أثناء الحصة. قبل أن تقول شيئاً، قال صديقها: "سلمى تحتاج عصيراً الآن" لأنه تعلم العلامات.
+
+بعد أن تعافت، قالت سلمى بدموع من الفرح: "لم أشعر يوماً أنني وحدي بسبب السكري. لديّ أفضل أصدقاء في العالم."
+
+الصداقة الحقيقية تعني أن تتعلم ما يحتاجه أصدقاؤك، وتكون إلى جانبهم دائماً. 🌟`,
+                moral: '💡 أخبر أصدقاءك الموثوقين عن سكريك، ستفاجأ بمقدار دعمهم!'
+            },
+            {
+                icon: '👑',
+                title: 'البطل الحقيقي',
+                text: `هذه القصة هي قصتك أنت.
+
+كل يوم تستيقظ وتقيس سكرك، أنت بطل.
+كل مرة تختار الطعام الصحي، أنت بطل.
+كل مرة تمارس الرياضة، أنت بطل.
+كل مرة تأخذ دواءك في موعده، أنت بطل.
+كل مرة تطلب المساعدة حين تحتاج، أنت بطل.
+
+البطل الحقيقي ليس من لا يشعر بالخوف أو الألم. البطل الحقيقي هو من يواجه كل هذا ويستمر.
+
+أنت لا تتحمل السكري فقط... أنت تتفوق عليه كل يوم.
+
+مرحباً بك يا بطل! 👑🌟`,
+                moral: '💡 أنت أقوى مما تتخيل. استمر واحتفل بكل خطوة صغيرة!'
+            }
+        ];
+
+        function openStory(index) {
+            const story = stories[index];
+            document.getElementById('storiesList').classList.add('hidden');
+            document.getElementById('storyReader').classList.remove('hidden');
+            document.getElementById('readerIcon').textContent = story.icon;
+            document.getElementById('readerTitle').textContent = story.title;
+            document.getElementById('readerText').textContent = story.text;
+            document.getElementById('readerMoral').textContent = story.moral;
+            window.scrollTo(0, 0);
+        }
+
+        function closeStory() {
+            document.getElementById('storiesList').classList.remove('hidden');
+            document.getElementById('storyReader').classList.add('hidden');
+            // Track stories read
+            let read = parseInt(localStorage.getItem('storiesRead') || '0');
+            read++;
+            localStorage.setItem('storiesRead', read);
+            // Award XP
+            addXP(15);
+            showReward('📚', 'أحسنت القراءة! 📖', 'قرأت قصة جديدة وحصلت على +15 XP!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-card-new {
+            background: linear-gradient(135deg, #fff, #f0f4ff);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: 3px solid white;
+        }
+
+        .hero-avatar-new {
+            width: 100px;
+            height: 150px;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 8px;
+            border: 2px solid var(--primary);
+        }
+
+        .hero-avatar-new svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15));
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <div class="game-header" id="mainHeader">
+        <div class="game-logo-small">SUGARY HERO 🩸</div>
+        <div class="header-stats">
+            <div class="stat-badge">💎 <span id="userGems">10</span></div>
+            <div class="stat-badge">⭐ <span id="userXP">120</span></div>
+        </div>
+    </div>
+    <main class="main-content">
+        <section id="dashboardScreen" class="screen active">
+
+            <!-- بطاقة البطل -->
+            <div class="hero-card-new">
+                <div class="hero-avatar-new" id="dashCharFrame">
+                    <!-- SVG يُحقن هنا -->
+                </div>
+                <div class="hero-info" style="flex:1;">
+                    <div class="hero-name-row">
+                        <h3 id="dashName">البطل</h3>
+                        <span class="diabetes-badge">🩸 السكري</span>
+                    </div>
+                    <div class="level-row">
+                        <span class="level-badge" id="dashLevel">مستوى 1</span>
+                        <span class="xp-text"><span id="userXPText">0</span> XP</span>
+                    </div>
+                    <div class="xp-container">
+                        <div class="xp-bar" id="xpBar" style="width: 10%;"></div>
+                    </div>
+                    <div id="charTypeName" style="font-size:12px; color:var(--text-light); margin-top:6px; font-weight:700;"></div>
+                </div>
+            </div>
+
+            <!-- شبكة الإجراءات -->
+            <div class="action-grid">
+                <a href="sugar-input.html" class="action-card primary">
+                    <span class="action-icon">🩸</span>
+                    <h4>قياس السكر</h4>
+                </a>
+                <a href="tasks.html" class="action-card secondary">
+                    <span class="action-icon">📋</span>
+                    <h4>تحديات اليوم</h4>
+                </a>
+                <a href="stories.html" class="action-card accent">
+                    <span class="action-icon">📚</span>
+                    <h4>قصص الأبطال</h4>
+                </a>
+                <a href="monster.html" class="action-card warning">
+                    <span class="action-icon">👾</span>
+                    <h4>نظام الوحوش</h4>
+                </a>
+            </div>
+
+            <!-- إحصاءات سريعة -->
+            <div class="quick-stats">
+                <div class="qs-card">
+                    <span class="qs-icon">⚔️</span>
+                    <span class="qs-val" id="monstersKilled">0</span>
+                    <span class="qs-label">وحوش مهزومة</span>
+                </div>
+                <div class="qs-card">
+                    <span class="qs-icon">✅</span>
+                    <span class="qs-val" id="tasksCount">0</span>
+                    <span class="qs-label">مهام مكتملة</span>
+                </div>
+                <div class="qs-card">
+                    <span class="qs-icon">📖</span>
+                    <span class="qs-val" id="storiesRead">0</span>
+                    <span class="qs-label">قصص مقروءة</span>
+                </div>
+            </div>
+
+            <!-- نصيحة اليوم -->
+            <div class="tip-card">
+                <div class="tip-header">
+                    <span class="tip-icon">💡</span>
+                    <h3>نصيحة اليوم</h3>
+                </div>
+                <p id="dailyTip">شرب الماء بانتظام يساعد جسمك على تنظيم السكر والبقاء نشيطاً!</p>
+            </div>
+
+        </section>
+    </main>
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>التحديات</span>
+        </a>
+        <a href="sugar-input.html" class="nav-item">
+            <span class="nav-icon">🩸</span>
+            <span>القياس</span>
+        </a>
+        <a href="parent.html" class="nav-item">
+            <span class="nav-icon">👪</span>
+            <span>الوالدين</span>
+        </a>
+    </nav>
+    <script src="js/characters.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // تحميل الشخصية المختارة
+        function loadCharDisplay() {
+            const charId = localStorage.getItem('charId') || 'hero_boy';
+            const char = getCharacterById(charId);
+            const frame = document.getElementById('dashCharFrame');
+            if (frame) {
+                frame.innerHTML = char.svg;
+                frame.style.background = char.bg;
+                frame.style.borderColor = char.color;
+            }
+            const charTypeName = document.getElementById('charTypeName');
+            if (charTypeName) charTypeName.textContent = '🎮 ' + char.name;
+        }
+
+        // نصيحة اليوم
+        const tips = [
+            'شرب الماء بانتظام يساعد جسمك على تنظيم السكر والبقاء نشيطاً!',
+            'المشي 20 دقيقة يومياً يخفض مستوى السكر بشكل طبيعي 🚶',
+            'تناول وجبات صغيرة ومتعددة أفضل من وجبات كبيرة ونادرة 🥗',
+            'النوم الجيد يساعد الجسم على تنظيم هرمونات السكر 😴',
+            'التوتر يرفع السكر، حاول الاسترخاء يومياً 🧘',
+            'اقرأ بطاقات الطعام واعرف كمية الكربوهيدرات 📋',
+            'احمل دائماً وجبة خفيفة معك للطوارئ 🍪',
+        ];
+        document.getElementById('dailyTip').textContent = tips[new Date().getDay() % tips.length];
+
+        // إحصاءات
+        document.getElementById('monstersKilled').textContent = localStorage.getItem('monstersDefeated') || '0';
+        document.getElementById('tasksCount').textContent = localStorage.getItem('tasksCompleted') || '0';
+        document.getElementById('storiesRead').textContent = localStorage.getItem('storiesRead') || '0';
+
+        // XP text
+        const xp = parseInt(localStorage.getItem('heroXP') || '0');
+        const xpTextEl = document.getElementById('userXPText');
+        if (xpTextEl) xpTextEl.textContent = xp;
+
+        loadCharDisplay();
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل قراءتك - SUGARY HERO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="pixel-bg">
+        <div class="pixel-cloud cloud-1"></div>
+        <div class="pixel-cloud cloud-2"></div>
+        <div class="pixel-cloud cloud-3"></div>
+        <div class="pixel-cloud cloud-4"></div>
+    </div>
+    <div class="ground-layer">
+        <div class="ground-grass"></div>
+        <div class="ground-bricks"></div>
+    </div>
+    <div class="game-header">
+        <div class="game-logo-small">SUGARY HERO 🩸</div>
+        <div class="header-stats">
+            <div class="stat-badge">💎 <span id="userGems">10</span></div>
+            <div class="stat-badge">⭐ <span id="userXP">120</span></div>
+        </div>
+    </div>
+    <main class="main-content">
+        <section id="sugarInputScreen" class="screen active">
+            <h2 class="page-title">🩸 سجل قراءتك</h2>
+
+            <div class="creator-container" style="text-align: center;">
+                <div class="sugar-emoji-glow">🩸</div>
+                <p style="color:var(--text-light); margin-bottom:20px; font-size:14px;">أدخل مستوى السكر في الدم</p>
+
+                <div class="sugar-input-wrapper">
+                    <input type="number"
+                           id="sugarValue"
+                           class="sugar-big-input"
+                           placeholder="---"
+                           min="20" max="600"
+                           oninput="previewReading(this.value)">
+                    <span class="sugar-unit">ملجم/ديسيلتر</span>
+                </div>
+
+                <!-- مؤشر بصري للقراءة -->
+                <div class="reading-preview" id="readingPreview">
+                    <div class="reading-zones">
+                        <div class="zone zone-low">منخفض<br>&lt;70</div>
+                        <div class="zone zone-normal">طبيعي<br>70-180</div>
+                        <div class="zone zone-high">مرتفع<br>&gt;180</div>
+                    </div>
+                    <div class="zone-indicator" id="zoneIndicator"></div>
+                </div>
+
+                <div id="readingStatus" class="sugar-status" style="display:none;"></div>
+
+                <button class="btn-main"
+                        style="width:100%; max-width:none; margin-top:20px;"
+                        onclick="checkSugar()">
+                    🔍 تحليل القراءة
+                </button>
+            </div>
+
+            <!-- سجل القراءات -->
+            <div class="creator-container" style="margin-top:15px;">
+                <h4 style="margin-bottom:15px; font-size:15px;">📋 آخر القراءات</h4>
+                <div id="recentReadings">
+                    <p style="color:var(--text-light); font-size:13px; text-align:center;">لم تسجل أي قراءات بعد</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>التحديات</span>
+        </a>
+        <a href="sugar-input.html" class="nav-item active">
+            <span class="nav-icon">🩸</span>
+            <span>القياس</span>
+        </a>
+        <a href="parent.html" class="nav-item">
+            <span class="nav-icon">👪</span>
+            <span>الوالدين</span>
+        </a>
+    </nav>
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal-content">
+            <div style="font-size: 80px; margin-bottom: 15px;" class="reward-emoji">🎁</div>
+            <h2 id="rewardTitle" style="color: var(--primary); margin-bottom: 10px;">رائع!</h2>
+            <p id="rewardText" style="margin-bottom: 20px;">لقد حصلت على مكافأة!</p>
+            <button class="btn-main" onclick="closeModal()">استلام</button>
+        </div>
+    </div>
+    <script src="js/characters.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // عرض مؤشر القراءة
+        function previewReading(val) {
+            const status = document.getElementById('readingStatus');
+            const indicator = document.getElementById('zoneIndicator');
+            val = parseInt(val);
+
+            if (!val || isNaN(val)) {
+                status.style.display = 'none';
+                indicator.textContent = '';
+                return;
+            }
+
+            status.style.display = 'block';
+
+            if (val < 70) {
+                status.className = 'sugar-status status-low';
+                status.textContent = '⚠️ منخفض - ' + val + ' م/د | تحتاج سكراً سريعاً';
+                indicator.textContent = '🔻 منخفض';
+            } else if (val <= 180) {
+                status.className = 'sugar-status status-normal';
+                status.textContent = '✅ طبيعي - ' + val + ' م/د | ممتاز!';
+                indicator.textContent = '✅ طبيعي';
+            } else {
+                status.className = 'sugar-status status-high';
+                status.textContent = '⬆️ مرتفع - ' + val + ' م/د | يحتاج انتباهاً';
+                indicator.textContent = '🔺 مرتفع';
+            }
+        }
+
+        // تحميل آخر القراءات
+        function loadRecentReadings() {
+            const readings = JSON.parse(localStorage.getItem('sugarReadings') || '[]');
+            const container = document.getElementById('recentReadings');
+
+            if (!readings.length) {
+                container.innerHTML = '<p style="color:var(--text-light); font-size:13px; text-align:center;">لم تسجل أي قراءات بعد</p>';
+                return;
+            }
+
+            container.innerHTML = readings.slice(0, 5).map(r => `
+                <div class="reading-item">
+                    <span class="reading-time">${r.time}</span>
+                    <span class="reading-val ${r.status}">${r.value} م/د</span>
+                    <span class="reading-status">${r.status === 'normal' ? '✅ طبيعي' : r.status === 'high' ? '⬆️ مرتفع' : '⬇️ منخفض'}</span>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadRecentReadings);
+    </script>
+    <style>
+        .sugar-emoji-glow {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: block;
+            animation: heroFloat 2s ease-in-out infinite;
+        }
+        .sugar-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .sugar-big-input {
+            width: 100%;
+            padding: 18px;
+            border: 3px solid #eee;
+            border-radius: 20px;
+            font-family: var(--body);
+            font-size: 42px;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            -moz-appearance: textfield;
+        }
+        .sugar-big-input::-webkit-outer-spin-button,
+        .sugar-big-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+        .sugar-big-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 5px rgba(255,107,157,0.15);
+        }
+        .sugar-unit {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+        .reading-zones {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .zone {
+            flex: 1;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .zone-low { background: #fff3e0; color: #e65100; }
+        .zone-normal { background: #e8f5e9; color: #2e7d32; }
+        .zone-high { background: #ffebee; color: #c62828; }
+        .zone-indicator {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            height: 20px;
+        }
+        .sugar-status {
+            padding: 12px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .status-low { background: #fff3e0; color: #e65100; border: 2px solid #ffa726; }
+        .status-normal { background: #e8f5e9; color: #2e7d32; border: 2px solid #66bb6a; }
+        .status-high { background: #ffebee; color: #c62828; border: 2px solid #ef5350; }
+    </style>
+</body>
+</html>
